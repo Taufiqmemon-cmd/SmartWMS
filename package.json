@@ -4,10 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "postinstall": "prisma skills sync || exit 0",
+    "test": "npm run test --workspace=client && npm exec --workspace=backend -- vitest run --exclude **/*.integration.spec.ts",
     "backend": "npm run start:dev --workspace=backend",
-    "client": "npm run dev --workspace=client -- --port 3001"
+    "client": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/start-client-local.ps1"
   },
   "keywords": [],
   "type": "commonjs",
@@ -24,5 +23,11 @@
   },
   "devDependencies": {
     "prisma": "^7.10.1"
+  },
+  "overrides": {
+    "effect": "3.22.5",
+    "@nestjs/cli": {
+      "minimatch": "11.0.13"
+    }
   }
 }

@@ -6,6 +6,12 @@ import { Public } from './auth/public.decorator.js';
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
+  @Get('health')
+  @Public()
+  health() {
+    return { status: 'ok', timestamp: new Date().toISOString() };
+  }
+
   @Get()
   @Public()
   getHello(): string {

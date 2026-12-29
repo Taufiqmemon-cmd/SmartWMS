@@ -47,7 +47,46 @@ export class WarehousesService {
 
   async remove(id: string) {
     await this.findOne(id);
-    return this.prisma.warehouse.delete({ where: { id } });
+
+    try {
+      return await this.prisma.warehouse.delete({ where: { id } });
+    } catch (error: unknown) {
+      if (
+        typeof error === 'object' &&
+        error !== null &&
+        'code' in error &&
+        error.code === 'P2003'
+      ) {
+        // Check what dependent records exist
+        const warehouse = await this.prisma.warehouse.findUnique({
+          where: { id },
+          include: {
+            _count: {
+              select: {
+                locations: true,
+                movements: true,
+                purchaseOrders: true,
+                salesOrders: true,
+                stockCounts: true,
+              },
+            },
+          },
+        });
+
+        const dependencies: string[] = [];
+        if (warehouse?._count.locations) dependencies.push(`${warehouse._count.locations} location(s)`);
+        if (warehouse?._count.movements) dependencies.push(`${warehouse._count.movements} stock movement(s)`);
+        if (warehouse?._count.purchaseOrders) dependencies.push(`${warehouse._count.purchaseOrders} purchase order(s)`);
+        if (warehouse?._count.salesOrders) dependencies.push(`${warehouse._count.salesOrders} sales order(s)`);
+        if (warehouse?._count.stockCounts) dependencies.push(`${warehouse._count.stockCounts} stock count(s)`);
+
+        throw new ConflictException(
+          `Cannot delete warehouse. It has dependent records: ${dependencies.join(', ')}. ` +
+          `Please delete or reassign these records first, or archive the warehouse instead.`
+        );
+      }
+      throw error;
+    }
   }
 
   private handleDatabaseError(error: unknown): never {

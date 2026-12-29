@@ -1,7 +1,7 @@
-import HomeClient from "./home-client";
+import RootRoute from "./root-route";
 
 export const instant = false;
 
 export default function HomePage() {
-  return <HomeClient />;
+  return <RootRoute />;
 }

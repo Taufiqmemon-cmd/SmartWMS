@@ -190,6 +190,9 @@ export type WarehouseWhereInput = {
   address?: Prisma.StringNullableFilter<"Warehouse"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Warehouse"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Warehouse"> | Date | string
+  automationEvents?: Prisma.AutomationEventListRelationFilter
+  importJobs?: Prisma.ImportJobListRelationFilter
+  cameraConfigurations?: Prisma.CameraConfigurationListRelationFilter
   locations?: Prisma.WarehouseLocationListRelationFilter
   movements?: Prisma.StockMovementListRelationFilter
   purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
@@ -204,6 +207,9 @@ export type WarehouseOrderByWithRelationInput = {
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  automationEvents?: Prisma.AutomationEventOrderByRelationAggregateInput
+  importJobs?: Prisma.ImportJobOrderByRelationAggregateInput
+  cameraConfigurations?: Prisma.CameraConfigurationOrderByRelationAggregateInput
   locations?: Prisma.WarehouseLocationOrderByRelationAggregateInput
   movements?: Prisma.StockMovementOrderByRelationAggregateInput
   purchaseOrders?: Prisma.PurchaseOrderOrderByRelationAggregateInput
@@ -221,6 +227,9 @@ export type WarehouseWhereUniqueInput = Prisma.AtLeast<{
   address?: Prisma.StringNullableFilter<"Warehouse"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Warehouse"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Warehouse"> | Date | string
+  automationEvents?: Prisma.AutomationEventListRelationFilter
+  importJobs?: Prisma.ImportJobListRelationFilter
+  cameraConfigurations?: Prisma.CameraConfigurationListRelationFilter
   locations?: Prisma.WarehouseLocationListRelationFilter
   movements?: Prisma.StockMovementListRelationFilter
   purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
@@ -259,6 +268,9 @@ export type WarehouseCreateInput = {
   address?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutWarehouseInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutWarehouseInput
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutWarehouseInput
   locations?: Prisma.WarehouseLocationCreateNestedManyWithoutWarehouseInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutWarehouseInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutWarehouseInput
@@ -273,6 +285,9 @@ export type WarehouseUncheckedCreateInput = {
   address?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutWarehouseInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutWarehouseInput
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutWarehouseInput
   locations?: Prisma.WarehouseLocationUncheckedCreateNestedManyWithoutWarehouseInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutWarehouseInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutWarehouseInput
@@ -287,6 +302,9 @@ export type WarehouseUpdateInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutWarehouseNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutWarehouseNestedInput
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutWarehouseNestedInput
   locations?: Prisma.WarehouseLocationUpdateManyWithoutWarehouseNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutWarehouseNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutWarehouseNestedInput
@@ -301,6 +319,9 @@ export type WarehouseUncheckedUpdateInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutWarehouseNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutWarehouseNestedInput
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutWarehouseNestedInput
   locations?: Prisma.WarehouseLocationUncheckedUpdateManyWithoutWarehouseNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutWarehouseNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutWarehouseNestedInput
@@ -365,6 +386,11 @@ export type WarehouseMinOrderByAggregateInput = {
 export type WarehouseScalarRelationFilter = {
   is?: Prisma.WarehouseWhereInput
   isNot?: Prisma.WarehouseWhereInput
+}
+
+export type WarehouseNullableScalarRelationFilter = {
+  is?: Prisma.WarehouseWhereInput | null
+  isNot?: Prisma.WarehouseWhereInput | null
 }
 
 export type WarehouseCreateNestedOneWithoutLocationsInput = {
@@ -437,6 +463,54 @@ export type WarehouseUpdateOneRequiredWithoutMovementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.WarehouseUpdateToOneWithWhereWithoutMovementsInput, Prisma.WarehouseUpdateWithoutMovementsInput>, Prisma.WarehouseUncheckedUpdateWithoutMovementsInput>
 }
 
+export type WarehouseCreateNestedOneWithoutAutomationEventsInput = {
+  create?: Prisma.XOR<Prisma.WarehouseCreateWithoutAutomationEventsInput, Prisma.WarehouseUncheckedCreateWithoutAutomationEventsInput>
+  connectOrCreate?: Prisma.WarehouseCreateOrConnectWithoutAutomationEventsInput
+  connect?: Prisma.WarehouseWhereUniqueInput
+}
+
+export type WarehouseUpdateOneWithoutAutomationEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.WarehouseCreateWithoutAutomationEventsInput, Prisma.WarehouseUncheckedCreateWithoutAutomationEventsInput>
+  connectOrCreate?: Prisma.WarehouseCreateOrConnectWithoutAutomationEventsInput
+  upsert?: Prisma.WarehouseUpsertWithoutAutomationEventsInput
+  disconnect?: Prisma.WarehouseWhereInput | boolean
+  delete?: Prisma.WarehouseWhereInput | boolean
+  connect?: Prisma.WarehouseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WarehouseUpdateToOneWithWhereWithoutAutomationEventsInput, Prisma.WarehouseUpdateWithoutAutomationEventsInput>, Prisma.WarehouseUncheckedUpdateWithoutAutomationEventsInput>
+}
+
+export type WarehouseCreateNestedOneWithoutCameraConfigurationsInput = {
+  create?: Prisma.XOR<Prisma.WarehouseCreateWithoutCameraConfigurationsInput, Prisma.WarehouseUncheckedCreateWithoutCameraConfigurationsInput>
+  connectOrCreate?: Prisma.WarehouseCreateOrConnectWithoutCameraConfigurationsInput
+  connect?: Prisma.WarehouseWhereUniqueInput
+}
+
+export type WarehouseUpdateOneWithoutCameraConfigurationsNestedInput = {
+  create?: Prisma.XOR<Prisma.WarehouseCreateWithoutCameraConfigurationsInput, Prisma.WarehouseUncheckedCreateWithoutCameraConfigurationsInput>
+  connectOrCreate?: Prisma.WarehouseCreateOrConnectWithoutCameraConfigurationsInput
+  upsert?: Prisma.WarehouseUpsertWithoutCameraConfigurationsInput
+  disconnect?: Prisma.WarehouseWhereInput | boolean
+  delete?: Prisma.WarehouseWhereInput | boolean
+  connect?: Prisma.WarehouseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WarehouseUpdateToOneWithWhereWithoutCameraConfigurationsInput, Prisma.WarehouseUpdateWithoutCameraConfigurationsInput>, Prisma.WarehouseUncheckedUpdateWithoutCameraConfigurationsInput>
+}
+
+export type WarehouseCreateNestedOneWithoutImportJobsInput = {
+  create?: Prisma.XOR<Prisma.WarehouseCreateWithoutImportJobsInput, Prisma.WarehouseUncheckedCreateWithoutImportJobsInput>
+  connectOrCreate?: Prisma.WarehouseCreateOrConnectWithoutImportJobsInput
+  connect?: Prisma.WarehouseWhereUniqueInput
+}
+
+export type WarehouseUpdateOneWithoutImportJobsNestedInput = {
+  create?: Prisma.XOR<Prisma.WarehouseCreateWithoutImportJobsInput, Prisma.WarehouseUncheckedCreateWithoutImportJobsInput>
+  connectOrCreate?: Prisma.WarehouseCreateOrConnectWithoutImportJobsInput
+  upsert?: Prisma.WarehouseUpsertWithoutImportJobsInput
+  disconnect?: Prisma.WarehouseWhereInput | boolean
+  delete?: Prisma.WarehouseWhereInput | boolean
+  connect?: Prisma.WarehouseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WarehouseUpdateToOneWithWhereWithoutImportJobsInput, Prisma.WarehouseUpdateWithoutImportJobsInput>, Prisma.WarehouseUncheckedUpdateWithoutImportJobsInput>
+}
+
 export type WarehouseCreateWithoutLocationsInput = {
   id?: string
   code: string
@@ -444,6 +518,9 @@ export type WarehouseCreateWithoutLocationsInput = {
   address?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutWarehouseInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutWarehouseInput
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutWarehouseInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutWarehouseInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutWarehouseInput
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutWarehouseInput
@@ -457,6 +534,9 @@ export type WarehouseUncheckedCreateWithoutLocationsInput = {
   address?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutWarehouseInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutWarehouseInput
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutWarehouseInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutWarehouseInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutWarehouseInput
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutWarehouseInput
@@ -486,6 +566,9 @@ export type WarehouseUpdateWithoutLocationsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutWarehouseNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutWarehouseNestedInput
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutWarehouseNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutWarehouseNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutWarehouseNestedInput
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutWarehouseNestedInput
@@ -499,6 +582,9 @@ export type WarehouseUncheckedUpdateWithoutLocationsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutWarehouseNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutWarehouseNestedInput
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutWarehouseNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutWarehouseNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutWarehouseNestedInput
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutWarehouseNestedInput
@@ -512,6 +598,9 @@ export type WarehouseCreateWithoutPurchaseOrdersInput = {
   address?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutWarehouseInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutWarehouseInput
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutWarehouseInput
   locations?: Prisma.WarehouseLocationCreateNestedManyWithoutWarehouseInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutWarehouseInput
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutWarehouseInput
@@ -525,6 +614,9 @@ export type WarehouseUncheckedCreateWithoutPurchaseOrdersInput = {
   address?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutWarehouseInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutWarehouseInput
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutWarehouseInput
   locations?: Prisma.WarehouseLocationUncheckedCreateNestedManyWithoutWarehouseInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutWarehouseInput
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutWarehouseInput
@@ -554,6 +646,9 @@ export type WarehouseUpdateWithoutPurchaseOrdersInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutWarehouseNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutWarehouseNestedInput
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutWarehouseNestedInput
   locations?: Prisma.WarehouseLocationUpdateManyWithoutWarehouseNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutWarehouseNestedInput
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutWarehouseNestedInput
@@ -567,6 +662,9 @@ export type WarehouseUncheckedUpdateWithoutPurchaseOrdersInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutWarehouseNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutWarehouseNestedInput
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutWarehouseNestedInput
   locations?: Prisma.WarehouseLocationUncheckedUpdateManyWithoutWarehouseNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutWarehouseNestedInput
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutWarehouseNestedInput
@@ -580,6 +678,9 @@ export type WarehouseCreateWithoutSalesOrdersInput = {
   address?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutWarehouseInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutWarehouseInput
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutWarehouseInput
   locations?: Prisma.WarehouseLocationCreateNestedManyWithoutWarehouseInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutWarehouseInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutWarehouseInput
@@ -593,6 +694,9 @@ export type WarehouseUncheckedCreateWithoutSalesOrdersInput = {
   address?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutWarehouseInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutWarehouseInput
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutWarehouseInput
   locations?: Prisma.WarehouseLocationUncheckedCreateNestedManyWithoutWarehouseInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutWarehouseInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutWarehouseInput
@@ -622,6 +726,9 @@ export type WarehouseUpdateWithoutSalesOrdersInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutWarehouseNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutWarehouseNestedInput
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutWarehouseNestedInput
   locations?: Prisma.WarehouseLocationUpdateManyWithoutWarehouseNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutWarehouseNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutWarehouseNestedInput
@@ -635,6 +742,9 @@ export type WarehouseUncheckedUpdateWithoutSalesOrdersInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutWarehouseNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutWarehouseNestedInput
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutWarehouseNestedInput
   locations?: Prisma.WarehouseLocationUncheckedUpdateManyWithoutWarehouseNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutWarehouseNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutWarehouseNestedInput
@@ -648,6 +758,9 @@ export type WarehouseCreateWithoutStockCountsInput = {
   address?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutWarehouseInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutWarehouseInput
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutWarehouseInput
   locations?: Prisma.WarehouseLocationCreateNestedManyWithoutWarehouseInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutWarehouseInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutWarehouseInput
@@ -661,6 +774,9 @@ export type WarehouseUncheckedCreateWithoutStockCountsInput = {
   address?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutWarehouseInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutWarehouseInput
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutWarehouseInput
   locations?: Prisma.WarehouseLocationUncheckedCreateNestedManyWithoutWarehouseInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutWarehouseInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutWarehouseInput
@@ -690,6 +806,9 @@ export type WarehouseUpdateWithoutStockCountsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutWarehouseNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutWarehouseNestedInput
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutWarehouseNestedInput
   locations?: Prisma.WarehouseLocationUpdateManyWithoutWarehouseNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutWarehouseNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutWarehouseNestedInput
@@ -703,6 +822,9 @@ export type WarehouseUncheckedUpdateWithoutStockCountsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutWarehouseNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutWarehouseNestedInput
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutWarehouseNestedInput
   locations?: Prisma.WarehouseLocationUncheckedUpdateManyWithoutWarehouseNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutWarehouseNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutWarehouseNestedInput
@@ -716,6 +838,9 @@ export type WarehouseCreateWithoutMovementsInput = {
   address?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutWarehouseInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutWarehouseInput
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutWarehouseInput
   locations?: Prisma.WarehouseLocationCreateNestedManyWithoutWarehouseInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutWarehouseInput
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutWarehouseInput
@@ -729,6 +854,9 @@ export type WarehouseUncheckedCreateWithoutMovementsInput = {
   address?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutWarehouseInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutWarehouseInput
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutWarehouseInput
   locations?: Prisma.WarehouseLocationUncheckedCreateNestedManyWithoutWarehouseInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutWarehouseInput
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutWarehouseInput
@@ -758,6 +886,9 @@ export type WarehouseUpdateWithoutMovementsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutWarehouseNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutWarehouseNestedInput
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutWarehouseNestedInput
   locations?: Prisma.WarehouseLocationUpdateManyWithoutWarehouseNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutWarehouseNestedInput
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutWarehouseNestedInput
@@ -771,7 +902,250 @@ export type WarehouseUncheckedUpdateWithoutMovementsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutWarehouseNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutWarehouseNestedInput
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutWarehouseNestedInput
   locations?: Prisma.WarehouseLocationUncheckedUpdateManyWithoutWarehouseNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutWarehouseNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutWarehouseNestedInput
+}
+
+export type WarehouseCreateWithoutAutomationEventsInput = {
+  id?: string
+  code: string
+  name: string
+  address?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutWarehouseInput
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutWarehouseInput
+  locations?: Prisma.WarehouseLocationCreateNestedManyWithoutWarehouseInput
+  movements?: Prisma.StockMovementCreateNestedManyWithoutWarehouseInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutWarehouseInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutWarehouseInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutWarehouseInput
+}
+
+export type WarehouseUncheckedCreateWithoutAutomationEventsInput = {
+  id?: string
+  code: string
+  name: string
+  address?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutWarehouseInput
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutWarehouseInput
+  locations?: Prisma.WarehouseLocationUncheckedCreateNestedManyWithoutWarehouseInput
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutWarehouseInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutWarehouseInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutWarehouseInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutWarehouseInput
+}
+
+export type WarehouseCreateOrConnectWithoutAutomationEventsInput = {
+  where: Prisma.WarehouseWhereUniqueInput
+  create: Prisma.XOR<Prisma.WarehouseCreateWithoutAutomationEventsInput, Prisma.WarehouseUncheckedCreateWithoutAutomationEventsInput>
+}
+
+export type WarehouseUpsertWithoutAutomationEventsInput = {
+  update: Prisma.XOR<Prisma.WarehouseUpdateWithoutAutomationEventsInput, Prisma.WarehouseUncheckedUpdateWithoutAutomationEventsInput>
+  create: Prisma.XOR<Prisma.WarehouseCreateWithoutAutomationEventsInput, Prisma.WarehouseUncheckedCreateWithoutAutomationEventsInput>
+  where?: Prisma.WarehouseWhereInput
+}
+
+export type WarehouseUpdateToOneWithWhereWithoutAutomationEventsInput = {
+  where?: Prisma.WarehouseWhereInput
+  data: Prisma.XOR<Prisma.WarehouseUpdateWithoutAutomationEventsInput, Prisma.WarehouseUncheckedUpdateWithoutAutomationEventsInput>
+}
+
+export type WarehouseUpdateWithoutAutomationEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  importJobs?: Prisma.ImportJobUpdateManyWithoutWarehouseNestedInput
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutWarehouseNestedInput
+  locations?: Prisma.WarehouseLocationUpdateManyWithoutWarehouseNestedInput
+  movements?: Prisma.StockMovementUpdateManyWithoutWarehouseNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutWarehouseNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutWarehouseNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutWarehouseNestedInput
+}
+
+export type WarehouseUncheckedUpdateWithoutAutomationEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutWarehouseNestedInput
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutWarehouseNestedInput
+  locations?: Prisma.WarehouseLocationUncheckedUpdateManyWithoutWarehouseNestedInput
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutWarehouseNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutWarehouseNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutWarehouseNestedInput
+}
+
+export type WarehouseCreateWithoutCameraConfigurationsInput = {
+  id?: string
+  code: string
+  name: string
+  address?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutWarehouseInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutWarehouseInput
+  locations?: Prisma.WarehouseLocationCreateNestedManyWithoutWarehouseInput
+  movements?: Prisma.StockMovementCreateNestedManyWithoutWarehouseInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutWarehouseInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutWarehouseInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutWarehouseInput
+}
+
+export type WarehouseUncheckedCreateWithoutCameraConfigurationsInput = {
+  id?: string
+  code: string
+  name: string
+  address?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutWarehouseInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutWarehouseInput
+  locations?: Prisma.WarehouseLocationUncheckedCreateNestedManyWithoutWarehouseInput
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutWarehouseInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutWarehouseInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutWarehouseInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutWarehouseInput
+}
+
+export type WarehouseCreateOrConnectWithoutCameraConfigurationsInput = {
+  where: Prisma.WarehouseWhereUniqueInput
+  create: Prisma.XOR<Prisma.WarehouseCreateWithoutCameraConfigurationsInput, Prisma.WarehouseUncheckedCreateWithoutCameraConfigurationsInput>
+}
+
+export type WarehouseUpsertWithoutCameraConfigurationsInput = {
+  update: Prisma.XOR<Prisma.WarehouseUpdateWithoutCameraConfigurationsInput, Prisma.WarehouseUncheckedUpdateWithoutCameraConfigurationsInput>
+  create: Prisma.XOR<Prisma.WarehouseCreateWithoutCameraConfigurationsInput, Prisma.WarehouseUncheckedCreateWithoutCameraConfigurationsInput>
+  where?: Prisma.WarehouseWhereInput
+}
+
+export type WarehouseUpdateToOneWithWhereWithoutCameraConfigurationsInput = {
+  where?: Prisma.WarehouseWhereInput
+  data: Prisma.XOR<Prisma.WarehouseUpdateWithoutCameraConfigurationsInput, Prisma.WarehouseUncheckedUpdateWithoutCameraConfigurationsInput>
+}
+
+export type WarehouseUpdateWithoutCameraConfigurationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutWarehouseNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutWarehouseNestedInput
+  locations?: Prisma.WarehouseLocationUpdateManyWithoutWarehouseNestedInput
+  movements?: Prisma.StockMovementUpdateManyWithoutWarehouseNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutWarehouseNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutWarehouseNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutWarehouseNestedInput
+}
+
+export type WarehouseUncheckedUpdateWithoutCameraConfigurationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutWarehouseNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutWarehouseNestedInput
+  locations?: Prisma.WarehouseLocationUncheckedUpdateManyWithoutWarehouseNestedInput
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutWarehouseNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutWarehouseNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutWarehouseNestedInput
+}
+
+export type WarehouseCreateWithoutImportJobsInput = {
+  id?: string
+  code: string
+  name: string
+  address?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutWarehouseInput
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutWarehouseInput
+  locations?: Prisma.WarehouseLocationCreateNestedManyWithoutWarehouseInput
+  movements?: Prisma.StockMovementCreateNestedManyWithoutWarehouseInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutWarehouseInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutWarehouseInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutWarehouseInput
+}
+
+export type WarehouseUncheckedCreateWithoutImportJobsInput = {
+  id?: string
+  code: string
+  name: string
+  address?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutWarehouseInput
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutWarehouseInput
+  locations?: Prisma.WarehouseLocationUncheckedCreateNestedManyWithoutWarehouseInput
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutWarehouseInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutWarehouseInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutWarehouseInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutWarehouseInput
+}
+
+export type WarehouseCreateOrConnectWithoutImportJobsInput = {
+  where: Prisma.WarehouseWhereUniqueInput
+  create: Prisma.XOR<Prisma.WarehouseCreateWithoutImportJobsInput, Prisma.WarehouseUncheckedCreateWithoutImportJobsInput>
+}
+
+export type WarehouseUpsertWithoutImportJobsInput = {
+  update: Prisma.XOR<Prisma.WarehouseUpdateWithoutImportJobsInput, Prisma.WarehouseUncheckedUpdateWithoutImportJobsInput>
+  create: Prisma.XOR<Prisma.WarehouseCreateWithoutImportJobsInput, Prisma.WarehouseUncheckedCreateWithoutImportJobsInput>
+  where?: Prisma.WarehouseWhereInput
+}
+
+export type WarehouseUpdateToOneWithWhereWithoutImportJobsInput = {
+  where?: Prisma.WarehouseWhereInput
+  data: Prisma.XOR<Prisma.WarehouseUpdateWithoutImportJobsInput, Prisma.WarehouseUncheckedUpdateWithoutImportJobsInput>
+}
+
+export type WarehouseUpdateWithoutImportJobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutWarehouseNestedInput
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutWarehouseNestedInput
+  locations?: Prisma.WarehouseLocationUpdateManyWithoutWarehouseNestedInput
+  movements?: Prisma.StockMovementUpdateManyWithoutWarehouseNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutWarehouseNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutWarehouseNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutWarehouseNestedInput
+}
+
+export type WarehouseUncheckedUpdateWithoutImportJobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutWarehouseNestedInput
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutWarehouseNestedInput
+  locations?: Prisma.WarehouseLocationUncheckedUpdateManyWithoutWarehouseNestedInput
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutWarehouseNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutWarehouseNestedInput
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutWarehouseNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutWarehouseNestedInput
@@ -783,6 +1157,9 @@ export type WarehouseUncheckedUpdateWithoutMovementsInput = {
  */
 
 export type WarehouseCountOutputType = {
+  automationEvents: number
+  importJobs: number
+  cameraConfigurations: number
   locations: number
   movements: number
   purchaseOrders: number
@@ -791,6 +1168,9 @@ export type WarehouseCountOutputType = {
 }
 
 export type WarehouseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  automationEvents?: boolean | WarehouseCountOutputTypeCountAutomationEventsArgs
+  importJobs?: boolean | WarehouseCountOutputTypeCountImportJobsArgs
+  cameraConfigurations?: boolean | WarehouseCountOutputTypeCountCameraConfigurationsArgs
   locations?: boolean | WarehouseCountOutputTypeCountLocationsArgs
   movements?: boolean | WarehouseCountOutputTypeCountMovementsArgs
   purchaseOrders?: boolean | WarehouseCountOutputTypeCountPurchaseOrdersArgs
@@ -806,6 +1186,27 @@ export type WarehouseCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ex
    * Select specific fields to fetch from the WarehouseCountOutputType
    */
   select?: Prisma.WarehouseCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * WarehouseCountOutputType without action
+ */
+export type WarehouseCountOutputTypeCountAutomationEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AutomationEventWhereInput
+}
+
+/**
+ * WarehouseCountOutputType without action
+ */
+export type WarehouseCountOutputTypeCountImportJobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ImportJobWhereInput
+}
+
+/**
+ * WarehouseCountOutputType without action
+ */
+export type WarehouseCountOutputTypeCountCameraConfigurationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CameraConfigurationWhereInput
 }
 
 /**
@@ -851,6 +1252,9 @@ export type WarehouseSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   address?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  automationEvents?: boolean | Prisma.Warehouse$automationEventsArgs<ExtArgs>
+  importJobs?: boolean | Prisma.Warehouse$importJobsArgs<ExtArgs>
+  cameraConfigurations?: boolean | Prisma.Warehouse$cameraConfigurationsArgs<ExtArgs>
   locations?: boolean | Prisma.Warehouse$locationsArgs<ExtArgs>
   movements?: boolean | Prisma.Warehouse$movementsArgs<ExtArgs>
   purchaseOrders?: boolean | Prisma.Warehouse$purchaseOrdersArgs<ExtArgs>
@@ -888,6 +1292,9 @@ export type WarehouseSelectScalar = {
 
 export type WarehouseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "address" | "createdAt" | "updatedAt", ExtArgs["result"]["warehouse"]>
 export type WarehouseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  automationEvents?: boolean | Prisma.Warehouse$automationEventsArgs<ExtArgs>
+  importJobs?: boolean | Prisma.Warehouse$importJobsArgs<ExtArgs>
+  cameraConfigurations?: boolean | Prisma.Warehouse$cameraConfigurationsArgs<ExtArgs>
   locations?: boolean | Prisma.Warehouse$locationsArgs<ExtArgs>
   movements?: boolean | Prisma.Warehouse$movementsArgs<ExtArgs>
   purchaseOrders?: boolean | Prisma.Warehouse$purchaseOrdersArgs<ExtArgs>
@@ -901,6 +1308,9 @@ export type WarehouseIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type $WarehousePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Warehouse"
   objects: {
+    automationEvents: Prisma.$AutomationEventPayload<ExtArgs>[]
+    importJobs: Prisma.$ImportJobPayload<ExtArgs>[]
+    cameraConfigurations: Prisma.$CameraConfigurationPayload<ExtArgs>[]
     locations: Prisma.$WarehouseLocationPayload<ExtArgs>[]
     movements: Prisma.$StockMovementPayload<ExtArgs>[]
     purchaseOrders: Prisma.$PurchaseOrderPayload<ExtArgs>[]
@@ -1308,6 +1718,9 @@ readonly fields: WarehouseFieldRefs;
  */
 export interface Prisma__WarehouseClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  automationEvents<T extends Prisma.Warehouse$automationEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Warehouse$automationEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  importJobs<T extends Prisma.Warehouse$importJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Warehouse$importJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImportJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  cameraConfigurations<T extends Prisma.Warehouse$cameraConfigurationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Warehouse$cameraConfigurationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CameraConfigurationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   locations<T extends Prisma.Warehouse$locationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Warehouse$locationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WarehouseLocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   movements<T extends Prisma.Warehouse$movementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Warehouse$movementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   purchaseOrders<T extends Prisma.Warehouse$purchaseOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Warehouse$purchaseOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1738,6 +2151,78 @@ export type WarehouseDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many Warehouses to delete.
    */
   limit?: number
+}
+
+/**
+ * Warehouse.automationEvents
+ */
+export type Warehouse$automationEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AutomationEvent
+   */
+  select?: Prisma.AutomationEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AutomationEvent
+   */
+  omit?: Prisma.AutomationEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AutomationEventInclude<ExtArgs> | null
+  where?: Prisma.AutomationEventWhereInput
+  orderBy?: Prisma.AutomationEventOrderByWithRelationInput | Prisma.AutomationEventOrderByWithRelationInput[]
+  cursor?: Prisma.AutomationEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AutomationEventScalarFieldEnum | Prisma.AutomationEventScalarFieldEnum[]
+}
+
+/**
+ * Warehouse.importJobs
+ */
+export type Warehouse$importJobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ImportJob
+   */
+  select?: Prisma.ImportJobSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ImportJob
+   */
+  omit?: Prisma.ImportJobOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImportJobInclude<ExtArgs> | null
+  where?: Prisma.ImportJobWhereInput
+  orderBy?: Prisma.ImportJobOrderByWithRelationInput | Prisma.ImportJobOrderByWithRelationInput[]
+  cursor?: Prisma.ImportJobWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ImportJobScalarFieldEnum | Prisma.ImportJobScalarFieldEnum[]
+}
+
+/**
+ * Warehouse.cameraConfigurations
+ */
+export type Warehouse$cameraConfigurationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CameraConfiguration
+   */
+  select?: Prisma.CameraConfigurationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CameraConfiguration
+   */
+  omit?: Prisma.CameraConfigurationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CameraConfigurationInclude<ExtArgs> | null
+  where?: Prisma.CameraConfigurationWhereInput
+  orderBy?: Prisma.CameraConfigurationOrderByWithRelationInput | Prisma.CameraConfigurationOrderByWithRelationInput[]
+  cursor?: Prisma.CameraConfigurationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CameraConfigurationScalarFieldEnum | Prisma.CameraConfigurationScalarFieldEnum[]
 }
 
 /**

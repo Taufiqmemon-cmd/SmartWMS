@@ -57,6 +57,37 @@ $ npm run test:e2e
 $ npm run test:cov
 ```
 
+## SmartWMS AI Assistant
+
+The assistant supports server-side Groq and local Ollama providers. Set
+`SMARTWMS_AI_PROVIDER=groq` with `SMARTWMS_AI_API_KEY` and a supported
+`SMARTWMS_AI_MODEL` for Groq. The default Groq model in the environment
+templates, `openai/gpt-oss-20b`, is listed by Groq as a production model.
+
+For local inference, install Ollama, keep its service bound to the local
+machine, then run:
+
+```powershell
+ollama pull llama3.2:3b
+```
+
+Set `SMARTWMS_AI_PROVIDER=ollama`, `SMARTWMS_AI_MODEL=llama3.2:3b`, and
+`OLLAMA_BASE_URL=http://localhost:11434` in the backend environment. Ollama
+does not require an API key. The backend reads `apps/backend/.env` first and
+the repository-root `.env` second; blank AI settings in the backend file can
+fall back to the root file. Environment variables supplied by the process take
+precedence over both files.
+
+From the repository root, start the services in separate terminals:
+
+```powershell
+npm run backend
+npm run client
+```
+
+Sign in to SmartWMS and open the assistant in the client. The chat is guidance
+only; it does not read or modify warehouse records.
+
 ## Deployment
 
 When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.

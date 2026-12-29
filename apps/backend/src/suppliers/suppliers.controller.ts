@@ -1,5 +1,6 @@
 ﻿import { BadRequestException, Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import { SuppliersService } from './suppliers.service.js';
+import { Roles } from '../auth/roles.decorator.js';
 
 const fields = ['code', 'name', 'contactPerson', 'email', 'phone', 'address', 'city', 'state', 'country', 'taxNumber', 'paymentTerms', 'notes', 'isActive'];
 function validate(body: unknown, partial = false): asserts body is Record<string, unknown> {
@@ -22,7 +23,7 @@ export class SuppliersController {
     return this.suppliers.list({ search, status, city, page: Number(page) || 1, pageSize: Number(pageSize) || 20 });
   }
   @Get(':id') get(@Param('id') id: string) { return this.suppliers.get(id); }
-  @Post() create(@Body() body: unknown) { validate(body); return this.suppliers.create(body); }
-  @Patch(':id') update(@Param('id') id: string, @Body() body: unknown) { validate(body, true); return this.suppliers.update(id, body); }
-  @Delete(':id') deactivate(@Param('id') id: string) { return this.suppliers.deactivate(id); }
+  @Post() @Roles('ADMIN','MANAGER','SUPERVISOR') create(@Body() body: unknown) { validate(body); return this.suppliers.create(body); }
+  @Patch(':id') @Roles('ADMIN','MANAGER','SUPERVISOR') update(@Param('id') id: string, @Body() body: unknown) { validate(body, true); return this.suppliers.update(id, body); }
+  @Delete(':id') @Roles('ADMIN','MANAGER') deactivate(@Param('id') id: string) { return this.suppliers.deactivate(id); }
 }

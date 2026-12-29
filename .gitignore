@@ -1,12 +1,22 @@
+# Dependencies
 node_modules/
 **/node_modules/
+
+# Build outputs
 **/.next/
 **/dist/
 **/build/
+
+# Environment files - NEVER commit real .env files
 .env
 .env.*
 !.env.example
+!.env.*.example
+
+# Test coverage
 coverage/
+
+# Expo
 .expo/
 
 # Local logs and temporary backups
@@ -15,12 +25,14 @@ coverage/
 *.backup-*
 *.bak
 *.tmp
+.npm-cache-qr/
+.rollback-backup-*/
+*.tsbuildinfo
+/report/
+/reports/
+/report.zip
 
 # Local secrets and credentials
-.env
-.env.*
-!.env.example
-!.env.*.example
 *.pem
 *.key
 *.p12
@@ -31,38 +43,19 @@ coverage/
 *.sqlite3
 *.db
 *.dump
-node_modules/
-**/node_modules/
-coverage/
-**/.next/
-**/dist/
-**/build/
 
-# Local logs and temporary backups
-*.log
-*.backup
-*.backup-*
-*.bak
-*.tmp
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
 
-# Local secrets and credentials
-.env
-.env.*
-!.env.example
-!.env.*.example
-*.pem
-*.key
-*.p12
-*.pfx
+# OS
+.DS_Store
+Thumbs.db
 
-# Local databases and generated data
-*.sqlite
-*.sqlite3
-*.db
-*.dump
-node_modules/
-**/node_modules/
-coverage/
-**/.next/
-**/dist/
-**/build/
+# Turbo
+.turbo/
+
+# Prisma
+prisma/migrations/.migration_lock.toml

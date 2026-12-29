@@ -1,10 +1,14 @@
 "use client";
 import { apiFetch } from "@/lib/api";
+import { getApiBaseUrl } from "@/lib/env.validation";
+import { useImportModuleRefresh } from "@/lib/import-sync";
+import { LoadingButton, MetricSkeletonGrid, TableSkeletonRows } from "@/components/loading-system";
+import { useStockChangeRefresh } from "@/lib/stock-change";
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import styles from "./warehouses.module.css";
 import {
   AlertCircle, ArrowLeftRight, Building2, CheckCircle2, Database,
-  Loader2, MapPin, Package, Pencil, Plus, RefreshCw, Search,
+  MapPin, Package, Pencil, Plus, RefreshCw, Search,
   Trash2, Warehouse as WarehouseIcon, X, Boxes
 } from "lucide-react";
 
@@ -19,7 +23,7 @@ type Warehouse = {
   };
 };
 
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4001";
+const API = getApiBaseUrl();
 
 export default function WarehousesPage() {
   const [warehouses, setWarehouses] = useState<Warehouse[]>([]);
@@ -58,8 +62,11 @@ export default function WarehousesPage() {
   }, []);
 
   useEffect(() => {
-    void loadWarehouses();
+    const timer = window.setTimeout(() => void loadWarehouses(), 0);
+    return () => window.clearTimeout(timer);
   }, [loadWarehouses]);
+  useStockChangeRefresh(()=>void loadWarehouses());
+  useImportModuleRefresh(["warehouses"], () => void loadWarehouses());
 
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -208,7 +215,7 @@ export default function WarehousesPage() {
           </div>
         )}
 
-        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {loading && <MetricSkeletonGrid count={4} />}<section className={loading ? "hidden" : "grid gap-4 sm:grid-cols-2 xl:grid-cols-4"}>
           {stats.map((item) => {
             const Icon = item.icon;
             return (
@@ -283,9 +290,9 @@ export default function WarehousesPage() {
                         <button onClick={() => startEdit(w)} aria-label={`Edit ${w.name}`} className={`${styles.actionButton} inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-800`}>
                           <Pencil size={14} /> Edit
                         </button>
-                        <button onClick={() => void deleteWarehouse(w)} disabled={deleting === w.id} aria-label={`Delete ${w.name}`} className={`${styles.actionButton} inline-flex items-center gap-1.5 rounded-lg border border-red-100 px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:opacity-50`}>
-                          {deleting === w.id ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />} Delete
-                        </button>
+                        <LoadingButton pending={deleting === w.id} pendingLabel="Deleting…" onClick={() => void deleteWarehouse(w)} aria-label={`Delete ${w.name}`} className={`${styles.actionButton} inline-flex items-center gap-1.5 rounded-lg border border-red-100 px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:opacity-50`}>
+                          <Trash2 size={14} /> Delete
+                        </LoadingButton>
                       </div>
                     </td>
                   </tr>
@@ -301,11 +308,7 @@ export default function WarehousesPage() {
                   </tr>
                 )}
 
-                {loading && (
-                  <tr><td colSpan={6} className="px-6 py-14 text-center text-sm text-slate-400">
-                    <Loader2 size={22} className="mx-auto mb-2 animate-spin" /> Loading warehouses...
-                  </td></tr>
-                )}
+                <TableSkeletonRows columns={6} active={loading} />
               </tbody>
             </table>
           </div>
@@ -348,9 +351,9 @@ export default function WarehousesPage() {
 
             <div className={`${styles.formFooter} flex flex-col-reverse justify-end gap-3 border-t border-slate-100 px-5 py-4 sm:flex-row sm:px-6`}>
               <button type="button" onClick={resetForm} disabled={saving} className={`${styles.actionButton} rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-100`}>Cancel</button>
-              <button type="submit" disabled={saving || !code.trim() || !name.trim()} className={`${styles.primaryAction} inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50`}>
-                {saving ? <><Loader2 size={17} className="animate-spin" /> Saving...</> : <><CheckCircle2 size={17} /> {editing ? "Update Warehouse" : "Save Warehouse"}</>}
-              </button>
+              <LoadingButton type="submit" pending={saving} pendingLabel="Saving warehouse…" disabled={!code.trim() || !name.trim()} className={`${styles.primaryAction} inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50`}>
+                <CheckCircle2 size={17} /> {editing ? "Update Warehouse" : "Save Warehouse"}
+              </LoadingButton>
             </div>
           </form>
         </div>

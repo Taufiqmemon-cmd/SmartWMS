@@ -132,3 +132,63 @@ export type StockCountEvent = Prisma.StockCountEventModel
  * 
  */
 export type StockMovement = Prisma.StockMovementModel
+/**
+ * Model AutomationEvent
+ * 
+ */
+export type AutomationEvent = Prisma.AutomationEventModel
+/**
+ * Model AutomationExecution
+ * 
+ */
+export type AutomationExecution = Prisma.AutomationExecutionModel
+/**
+ * Model AutomationApproval
+ * 
+ */
+export type AutomationApproval = Prisma.AutomationApprovalModel
+/**
+ * Model AutomationIntegration
+ * 
+ */
+export type AutomationIntegration = Prisma.AutomationIntegrationModel
+/**
+ * Model VisionDetection
+ * 
+ */
+export type VisionDetection = Prisma.VisionDetectionModel
+/**
+ * Model CameraConfiguration
+ * 
+ */
+export type CameraConfiguration = Prisma.CameraConfigurationModel
+/**
+ * Model InventoryDiscrepancy
+ * 
+ */
+export type InventoryDiscrepancy = Prisma.InventoryDiscrepancyModel
+/**
+ * Model ImportHistory
+ * 
+ */
+export type ImportHistory = Prisma.ImportHistoryModel
+/**
+ * Model ImportJob
+ * 
+ */
+export type ImportJob = Prisma.ImportJobModel
+/**
+ * Model QrCode
+ * 
+ */
+export type QrCode = Prisma.QrCodeModel
+/**
+ * Model QrScanLog
+ * 
+ */
+export type QrScanLog = Prisma.QrScanLogModel
+/**
+ * Model AuthRateLimitBucket
+ * 
+ */
+export type AuthRateLimitBucket = Prisma.AuthRateLimitBucketModel

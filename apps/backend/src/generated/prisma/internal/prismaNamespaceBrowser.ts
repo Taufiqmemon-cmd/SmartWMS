@@ -73,7 +73,19 @@ export const ModelName = {
   StockCount: 'StockCount',
   StockCountItem: 'StockCountItem',
   StockCountEvent: 'StockCountEvent',
-  StockMovement: 'StockMovement'
+  StockMovement: 'StockMovement',
+  AutomationEvent: 'AutomationEvent',
+  AutomationExecution: 'AutomationExecution',
+  AutomationApproval: 'AutomationApproval',
+  AutomationIntegration: 'AutomationIntegration',
+  VisionDetection: 'VisionDetection',
+  CameraConfiguration: 'CameraConfiguration',
+  InventoryDiscrepancy: 'InventoryDiscrepancy',
+  ImportHistory: 'ImportHistory',
+  ImportJob: 'ImportJob',
+  QrCode: 'QrCode',
+  QrScanLog: 'QrScanLog',
+  AuthRateLimitBucket: 'AuthRateLimitBucket'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -438,6 +450,200 @@ export const StockMovementScalarFieldEnum = {
 export type StockMovementScalarFieldEnum = (typeof StockMovementScalarFieldEnum)[keyof typeof StockMovementScalarFieldEnum]
 
 
+export const AutomationEventScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  payload: 'payload',
+  warehouseId: 'warehouseId',
+  status: 'status',
+  createdAt: 'createdAt',
+  processedAt: 'processedAt'
+} as const
+
+export type AutomationEventScalarFieldEnum = (typeof AutomationEventScalarFieldEnum)[keyof typeof AutomationEventScalarFieldEnum]
+
+
+export const AutomationExecutionScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  workflowId: 'workflowId',
+  status: 'status',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  result: 'result',
+  error: 'error'
+} as const
+
+export type AutomationExecutionScalarFieldEnum = (typeof AutomationExecutionScalarFieldEnum)[keyof typeof AutomationExecutionScalarFieldEnum]
+
+
+export const AutomationApprovalScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  type: 'type',
+  requesterId: 'requesterId',
+  approverId: 'approverId',
+  status: 'status',
+  createdAt: 'createdAt',
+  resolvedAt: 'resolvedAt',
+  notes: 'notes'
+} as const
+
+export type AutomationApprovalScalarFieldEnum = (typeof AutomationApprovalScalarFieldEnum)[keyof typeof AutomationApprovalScalarFieldEnum]
+
+
+export const AutomationIntegrationScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  name: 'name',
+  config: 'config',
+  isEnabled: 'isEnabled',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AutomationIntegrationScalarFieldEnum = (typeof AutomationIntegrationScalarFieldEnum)[keyof typeof AutomationIntegrationScalarFieldEnum]
+
+
+export const VisionDetectionScalarFieldEnum = {
+  id: 'id',
+  cameraId: 'cameraId',
+  type: 'type',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  confidence: 'confidence',
+  imageUrl: 'imageUrl',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type VisionDetectionScalarFieldEnum = (typeof VisionDetectionScalarFieldEnum)[keyof typeof VisionDetectionScalarFieldEnum]
+
+
+export const CameraConfigurationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  type: 'type',
+  url: 'url',
+  warehouseId: 'warehouseId',
+  locationId: 'locationId',
+  status: 'status',
+  config: 'config',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CameraConfigurationScalarFieldEnum = (typeof CameraConfigurationScalarFieldEnum)[keyof typeof CameraConfigurationScalarFieldEnum]
+
+
+export const InventoryDiscrepancyScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  locationId: 'locationId',
+  expectedQty: 'expectedQty',
+  detectedQty: 'detectedQty',
+  confidence: 'confidence',
+  status: 'status',
+  createdAt: 'createdAt',
+  resolvedAt: 'resolvedAt'
+} as const
+
+export type InventoryDiscrepancyScalarFieldEnum = (typeof InventoryDiscrepancyScalarFieldEnum)[keyof typeof InventoryDiscrepancyScalarFieldEnum]
+
+
+export const ImportHistoryScalarFieldEnum = {
+  id: 'id',
+  module: 'module',
+  fileName: 'fileName',
+  totalRows: 'totalRows',
+  successfulRows: 'successfulRows',
+  failedRows: 'failedRows',
+  status: 'status',
+  errors: 'errors',
+  affectedModules: 'affectedModules',
+  uploadedById: 'uploadedById',
+  uploadedAt: 'uploadedAt',
+  completedAt: 'completedAt'
+} as const
+
+export type ImportHistoryScalarFieldEnum = (typeof ImportHistoryScalarFieldEnum)[keyof typeof ImportHistoryScalarFieldEnum]
+
+
+export const ImportJobScalarFieldEnum = {
+  id: 'id',
+  module: 'module',
+  sourceSystem: 'sourceSystem',
+  fileName: 'fileName',
+  objectKey: 'objectKey',
+  fileSha256: 'fileSha256',
+  requestHash: 'requestHash',
+  fileSizeBytes: 'fileSizeBytes',
+  mapping: 'mapping',
+  warehouseId: 'warehouseId',
+  status: 'status',
+  totalRows: 'totalRows',
+  processedRows: 'processedRows',
+  successfulRows: 'successfulRows',
+  failedRows: 'failedRows',
+  skippedRows: 'skippedRows',
+  errors: 'errors',
+  errorReportKey: 'errorReportKey',
+  attempts: 'attempts',
+  maxAttempts: 'maxAttempts',
+  workerId: 'workerId',
+  lastError: 'lastError',
+  queuedAt: 'queuedAt',
+  startedAt: 'startedAt',
+  heartbeatAt: 'heartbeatAt',
+  cancelRequestedAt: 'cancelRequestedAt',
+  completedAt: 'completedAt',
+  expiresAt: 'expiresAt',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ImportJobScalarFieldEnum = (typeof ImportJobScalarFieldEnum)[keyof typeof ImportJobScalarFieldEnum]
+
+
+export const QrCodeScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  locationId: 'locationId',
+  payload: 'payload',
+  isActive: 'isActive',
+  createdById: 'createdById',
+  scanCount: 'scanCount',
+  lastScanAt: 'lastScanAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type QrCodeScalarFieldEnum = (typeof QrCodeScalarFieldEnum)[keyof typeof QrCodeScalarFieldEnum]
+
+
+export const QrScanLogScalarFieldEnum = {
+  id: 'id',
+  qrCodeId: 'qrCodeId',
+  actorId: 'actorId',
+  status: 'status',
+  workflowReference: 'workflowReference',
+  scannedAt: 'scannedAt'
+} as const
+
+export type QrScanLogScalarFieldEnum = (typeof QrScanLogScalarFieldEnum)[keyof typeof QrScanLogScalarFieldEnum]
+
+
+export const AuthRateLimitBucketScalarFieldEnum = {
+  key: 'key',
+  windowStartedAt: 'windowStartedAt',
+  attempts: 'attempts',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AuthRateLimitBucketScalarFieldEnum = (typeof AuthRateLimitBucketScalarFieldEnum)[keyof typeof AuthRateLimitBucketScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -451,6 +657,14 @@ export const JsonNullValueInput = {
 } as const
 
 export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {

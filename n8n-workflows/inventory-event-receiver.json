@@ -1,0 +1,22 @@
+{
+  "name": "SmartWMS Inventory Event Receiver",
+  "nodes": [
+    {
+      "parameters": { "httpMethod": "POST", "path": "smartwms/inventory-events", "responseMode": "onReceived", "options": {} },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [250, 300]
+    },
+    {
+      "parameters": { "jsCode": "const body = $input.first().json.body || $input.first().json; return [{ json: { eventId: body.eventId, type: body.type, warehouseId: body.warehouseId, payload: body.payload || {}, receivedAt: new Date().toISOString() } }];" },
+      "name": "Normalize Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [470, 300]
+    }
+  ],
+  "connections": { "Webhook": { "main": [[{ "node": "Normalize Event", "type": "main", "index": 0 }]] } },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

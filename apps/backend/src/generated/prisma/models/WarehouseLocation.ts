@@ -288,6 +288,9 @@ export type WarehouseLocationWhereInput = {
   isActive?: Prisma.BoolFilter<"WarehouseLocation"> | boolean
   createdAt?: Prisma.DateTimeFilter<"WarehouseLocation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"WarehouseLocation"> | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationListRelationFilter
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyListRelationFilter
+  qrCode?: Prisma.XOR<Prisma.QrCodeNullableScalarRelationFilter, Prisma.QrCodeWhereInput> | null
   warehouse?: Prisma.XOR<Prisma.WarehouseScalarRelationFilter, Prisma.WarehouseWhereInput>
   inventory?: Prisma.InventoryListRelationFilter
   outgoing?: Prisma.StockMovementListRelationFilter
@@ -312,6 +315,9 @@ export type WarehouseLocationOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  cameraConfigurations?: Prisma.CameraConfigurationOrderByRelationAggregateInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyOrderByRelationAggregateInput
+  qrCode?: Prisma.QrCodeOrderByWithRelationInput
   warehouse?: Prisma.WarehouseOrderByWithRelationInput
   inventory?: Prisma.InventoryOrderByRelationAggregateInput
   outgoing?: Prisma.StockMovementOrderByRelationAggregateInput
@@ -340,6 +346,9 @@ export type WarehouseLocationWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"WarehouseLocation"> | boolean
   createdAt?: Prisma.DateTimeFilter<"WarehouseLocation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"WarehouseLocation"> | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationListRelationFilter
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyListRelationFilter
+  qrCode?: Prisma.XOR<Prisma.QrCodeNullableScalarRelationFilter, Prisma.QrCodeWhereInput> | null
   warehouse?: Prisma.XOR<Prisma.WarehouseScalarRelationFilter, Prisma.WarehouseWhereInput>
   inventory?: Prisma.InventoryListRelationFilter
   outgoing?: Prisma.StockMovementListRelationFilter
@@ -405,6 +414,9 @@ export type WarehouseLocationCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeCreateNestedOneWithoutLocationInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutLocationsInput
   inventory?: Prisma.InventoryCreateNestedManyWithoutLocationInput
   outgoing?: Prisma.StockMovementCreateNestedManyWithoutFromLocationInput
@@ -429,6 +441,9 @@ export type WarehouseLocationUncheckedCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeUncheckedCreateNestedOneWithoutLocationInput
   inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutLocationInput
   outgoing?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFromLocationInput
   incoming?: Prisma.StockMovementUncheckedCreateNestedManyWithoutToLocationInput
@@ -451,6 +466,9 @@ export type WarehouseLocationUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUpdateOneWithoutLocationNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutLocationsNestedInput
   inventory?: Prisma.InventoryUpdateManyWithoutLocationNestedInput
   outgoing?: Prisma.StockMovementUpdateManyWithoutFromLocationNestedInput
@@ -475,6 +493,9 @@ export type WarehouseLocationUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUncheckedUpdateOneWithoutLocationNestedInput
   inventory?: Prisma.InventoryUncheckedUpdateManyWithoutLocationNestedInput
   outgoing?: Prisma.StockMovementUncheckedUpdateManyWithoutFromLocationNestedInput
   incoming?: Prisma.StockMovementUncheckedUpdateManyWithoutToLocationNestedInput
@@ -759,6 +780,54 @@ export type WarehouseLocationUpdateOneWithoutIncomingNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.WarehouseLocationUpdateToOneWithWhereWithoutIncomingInput, Prisma.WarehouseLocationUpdateWithoutIncomingInput>, Prisma.WarehouseLocationUncheckedUpdateWithoutIncomingInput>
 }
 
+export type WarehouseLocationCreateNestedOneWithoutCameraConfigurationsInput = {
+  create?: Prisma.XOR<Prisma.WarehouseLocationCreateWithoutCameraConfigurationsInput, Prisma.WarehouseLocationUncheckedCreateWithoutCameraConfigurationsInput>
+  connectOrCreate?: Prisma.WarehouseLocationCreateOrConnectWithoutCameraConfigurationsInput
+  connect?: Prisma.WarehouseLocationWhereUniqueInput
+}
+
+export type WarehouseLocationUpdateOneWithoutCameraConfigurationsNestedInput = {
+  create?: Prisma.XOR<Prisma.WarehouseLocationCreateWithoutCameraConfigurationsInput, Prisma.WarehouseLocationUncheckedCreateWithoutCameraConfigurationsInput>
+  connectOrCreate?: Prisma.WarehouseLocationCreateOrConnectWithoutCameraConfigurationsInput
+  upsert?: Prisma.WarehouseLocationUpsertWithoutCameraConfigurationsInput
+  disconnect?: Prisma.WarehouseLocationWhereInput | boolean
+  delete?: Prisma.WarehouseLocationWhereInput | boolean
+  connect?: Prisma.WarehouseLocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WarehouseLocationUpdateToOneWithWhereWithoutCameraConfigurationsInput, Prisma.WarehouseLocationUpdateWithoutCameraConfigurationsInput>, Prisma.WarehouseLocationUncheckedUpdateWithoutCameraConfigurationsInput>
+}
+
+export type WarehouseLocationCreateNestedOneWithoutInventoryDiscrepanciesInput = {
+  create?: Prisma.XOR<Prisma.WarehouseLocationCreateWithoutInventoryDiscrepanciesInput, Prisma.WarehouseLocationUncheckedCreateWithoutInventoryDiscrepanciesInput>
+  connectOrCreate?: Prisma.WarehouseLocationCreateOrConnectWithoutInventoryDiscrepanciesInput
+  connect?: Prisma.WarehouseLocationWhereUniqueInput
+}
+
+export type WarehouseLocationUpdateOneWithoutInventoryDiscrepanciesNestedInput = {
+  create?: Prisma.XOR<Prisma.WarehouseLocationCreateWithoutInventoryDiscrepanciesInput, Prisma.WarehouseLocationUncheckedCreateWithoutInventoryDiscrepanciesInput>
+  connectOrCreate?: Prisma.WarehouseLocationCreateOrConnectWithoutInventoryDiscrepanciesInput
+  upsert?: Prisma.WarehouseLocationUpsertWithoutInventoryDiscrepanciesInput
+  disconnect?: Prisma.WarehouseLocationWhereInput | boolean
+  delete?: Prisma.WarehouseLocationWhereInput | boolean
+  connect?: Prisma.WarehouseLocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WarehouseLocationUpdateToOneWithWhereWithoutInventoryDiscrepanciesInput, Prisma.WarehouseLocationUpdateWithoutInventoryDiscrepanciesInput>, Prisma.WarehouseLocationUncheckedUpdateWithoutInventoryDiscrepanciesInput>
+}
+
+export type WarehouseLocationCreateNestedOneWithoutQrCodeInput = {
+  create?: Prisma.XOR<Prisma.WarehouseLocationCreateWithoutQrCodeInput, Prisma.WarehouseLocationUncheckedCreateWithoutQrCodeInput>
+  connectOrCreate?: Prisma.WarehouseLocationCreateOrConnectWithoutQrCodeInput
+  connect?: Prisma.WarehouseLocationWhereUniqueInput
+}
+
+export type WarehouseLocationUpdateOneWithoutQrCodeNestedInput = {
+  create?: Prisma.XOR<Prisma.WarehouseLocationCreateWithoutQrCodeInput, Prisma.WarehouseLocationUncheckedCreateWithoutQrCodeInput>
+  connectOrCreate?: Prisma.WarehouseLocationCreateOrConnectWithoutQrCodeInput
+  upsert?: Prisma.WarehouseLocationUpsertWithoutQrCodeInput
+  disconnect?: Prisma.WarehouseLocationWhereInput | boolean
+  delete?: Prisma.WarehouseLocationWhereInput | boolean
+  connect?: Prisma.WarehouseLocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WarehouseLocationUpdateToOneWithWhereWithoutQrCodeInput, Prisma.WarehouseLocationUpdateWithoutQrCodeInput>, Prisma.WarehouseLocationUncheckedUpdateWithoutQrCodeInput>
+}
+
 export type WarehouseLocationCreateWithoutWarehouseInput = {
   id?: string
   code: string
@@ -773,6 +842,9 @@ export type WarehouseLocationCreateWithoutWarehouseInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeCreateNestedOneWithoutLocationInput
   inventory?: Prisma.InventoryCreateNestedManyWithoutLocationInput
   outgoing?: Prisma.StockMovementCreateNestedManyWithoutFromLocationInput
   incoming?: Prisma.StockMovementCreateNestedManyWithoutToLocationInput
@@ -795,6 +867,9 @@ export type WarehouseLocationUncheckedCreateWithoutWarehouseInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeUncheckedCreateNestedOneWithoutLocationInput
   inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutLocationInput
   outgoing?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFromLocationInput
   incoming?: Prisma.StockMovementUncheckedCreateNestedManyWithoutToLocationInput
@@ -863,6 +938,9 @@ export type WarehouseLocationCreateWithoutInventoryInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeCreateNestedOneWithoutLocationInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutLocationsInput
   outgoing?: Prisma.StockMovementCreateNestedManyWithoutFromLocationInput
   incoming?: Prisma.StockMovementCreateNestedManyWithoutToLocationInput
@@ -886,6 +964,9 @@ export type WarehouseLocationUncheckedCreateWithoutInventoryInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeUncheckedCreateNestedOneWithoutLocationInput
   outgoing?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFromLocationInput
   incoming?: Prisma.StockMovementUncheckedCreateNestedManyWithoutToLocationInput
   shipmentItems?: Prisma.ShipmentItemUncheckedCreateNestedManyWithoutLocationInput
@@ -923,6 +1004,9 @@ export type WarehouseLocationUpdateWithoutInventoryInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUpdateOneWithoutLocationNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutLocationsNestedInput
   outgoing?: Prisma.StockMovementUpdateManyWithoutFromLocationNestedInput
   incoming?: Prisma.StockMovementUpdateManyWithoutToLocationNestedInput
@@ -946,6 +1030,9 @@ export type WarehouseLocationUncheckedUpdateWithoutInventoryInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUncheckedUpdateOneWithoutLocationNestedInput
   outgoing?: Prisma.StockMovementUncheckedUpdateManyWithoutFromLocationNestedInput
   incoming?: Prisma.StockMovementUncheckedUpdateManyWithoutToLocationNestedInput
   shipmentItems?: Prisma.ShipmentItemUncheckedUpdateManyWithoutLocationNestedInput
@@ -967,6 +1054,9 @@ export type WarehouseLocationCreateWithoutGoodsReceiptItemsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeCreateNestedOneWithoutLocationInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutLocationsInput
   inventory?: Prisma.InventoryCreateNestedManyWithoutLocationInput
   outgoing?: Prisma.StockMovementCreateNestedManyWithoutFromLocationInput
@@ -990,6 +1080,9 @@ export type WarehouseLocationUncheckedCreateWithoutGoodsReceiptItemsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeUncheckedCreateNestedOneWithoutLocationInput
   inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutLocationInput
   outgoing?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFromLocationInput
   incoming?: Prisma.StockMovementUncheckedCreateNestedManyWithoutToLocationInput
@@ -1027,6 +1120,9 @@ export type WarehouseLocationUpdateWithoutGoodsReceiptItemsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUpdateOneWithoutLocationNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutLocationsNestedInput
   inventory?: Prisma.InventoryUpdateManyWithoutLocationNestedInput
   outgoing?: Prisma.StockMovementUpdateManyWithoutFromLocationNestedInput
@@ -1050,6 +1146,9 @@ export type WarehouseLocationUncheckedUpdateWithoutGoodsReceiptItemsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUncheckedUpdateOneWithoutLocationNestedInput
   inventory?: Prisma.InventoryUncheckedUpdateManyWithoutLocationNestedInput
   outgoing?: Prisma.StockMovementUncheckedUpdateManyWithoutFromLocationNestedInput
   incoming?: Prisma.StockMovementUncheckedUpdateManyWithoutToLocationNestedInput
@@ -1071,6 +1170,9 @@ export type WarehouseLocationCreateWithoutShipmentItemsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeCreateNestedOneWithoutLocationInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutLocationsInput
   inventory?: Prisma.InventoryCreateNestedManyWithoutLocationInput
   outgoing?: Prisma.StockMovementCreateNestedManyWithoutFromLocationInput
@@ -1094,6 +1196,9 @@ export type WarehouseLocationUncheckedCreateWithoutShipmentItemsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeUncheckedCreateNestedOneWithoutLocationInput
   inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutLocationInput
   outgoing?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFromLocationInput
   incoming?: Prisma.StockMovementUncheckedCreateNestedManyWithoutToLocationInput
@@ -1131,6 +1236,9 @@ export type WarehouseLocationUpdateWithoutShipmentItemsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUpdateOneWithoutLocationNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutLocationsNestedInput
   inventory?: Prisma.InventoryUpdateManyWithoutLocationNestedInput
   outgoing?: Prisma.StockMovementUpdateManyWithoutFromLocationNestedInput
@@ -1154,6 +1262,9 @@ export type WarehouseLocationUncheckedUpdateWithoutShipmentItemsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUncheckedUpdateOneWithoutLocationNestedInput
   inventory?: Prisma.InventoryUncheckedUpdateManyWithoutLocationNestedInput
   outgoing?: Prisma.StockMovementUncheckedUpdateManyWithoutFromLocationNestedInput
   incoming?: Prisma.StockMovementUncheckedUpdateManyWithoutToLocationNestedInput
@@ -1175,6 +1286,9 @@ export type WarehouseLocationCreateWithoutStockCountsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeCreateNestedOneWithoutLocationInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutLocationsInput
   inventory?: Prisma.InventoryCreateNestedManyWithoutLocationInput
   outgoing?: Prisma.StockMovementCreateNestedManyWithoutFromLocationInput
@@ -1198,6 +1312,9 @@ export type WarehouseLocationUncheckedCreateWithoutStockCountsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeUncheckedCreateNestedOneWithoutLocationInput
   inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutLocationInput
   outgoing?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFromLocationInput
   incoming?: Prisma.StockMovementUncheckedCreateNestedManyWithoutToLocationInput
@@ -1235,6 +1352,9 @@ export type WarehouseLocationUpdateWithoutStockCountsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUpdateOneWithoutLocationNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutLocationsNestedInput
   inventory?: Prisma.InventoryUpdateManyWithoutLocationNestedInput
   outgoing?: Prisma.StockMovementUpdateManyWithoutFromLocationNestedInput
@@ -1258,6 +1378,9 @@ export type WarehouseLocationUncheckedUpdateWithoutStockCountsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUncheckedUpdateOneWithoutLocationNestedInput
   inventory?: Prisma.InventoryUncheckedUpdateManyWithoutLocationNestedInput
   outgoing?: Prisma.StockMovementUncheckedUpdateManyWithoutFromLocationNestedInput
   incoming?: Prisma.StockMovementUncheckedUpdateManyWithoutToLocationNestedInput
@@ -1279,6 +1402,9 @@ export type WarehouseLocationCreateWithoutOutgoingInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeCreateNestedOneWithoutLocationInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutLocationsInput
   inventory?: Prisma.InventoryCreateNestedManyWithoutLocationInput
   incoming?: Prisma.StockMovementCreateNestedManyWithoutToLocationInput
@@ -1302,6 +1428,9 @@ export type WarehouseLocationUncheckedCreateWithoutOutgoingInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeUncheckedCreateNestedOneWithoutLocationInput
   inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutLocationInput
   incoming?: Prisma.StockMovementUncheckedCreateNestedManyWithoutToLocationInput
   shipmentItems?: Prisma.ShipmentItemUncheckedCreateNestedManyWithoutLocationInput
@@ -1328,6 +1457,9 @@ export type WarehouseLocationCreateWithoutIncomingInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeCreateNestedOneWithoutLocationInput
   warehouse: Prisma.WarehouseCreateNestedOneWithoutLocationsInput
   inventory?: Prisma.InventoryCreateNestedManyWithoutLocationInput
   outgoing?: Prisma.StockMovementCreateNestedManyWithoutFromLocationInput
@@ -1351,6 +1483,9 @@ export type WarehouseLocationUncheckedCreateWithoutIncomingInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeUncheckedCreateNestedOneWithoutLocationInput
   inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutLocationInput
   outgoing?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFromLocationInput
   shipmentItems?: Prisma.ShipmentItemUncheckedCreateNestedManyWithoutLocationInput
@@ -1388,6 +1523,9 @@ export type WarehouseLocationUpdateWithoutOutgoingInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUpdateOneWithoutLocationNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutLocationsNestedInput
   inventory?: Prisma.InventoryUpdateManyWithoutLocationNestedInput
   incoming?: Prisma.StockMovementUpdateManyWithoutToLocationNestedInput
@@ -1411,6 +1549,9 @@ export type WarehouseLocationUncheckedUpdateWithoutOutgoingInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUncheckedUpdateOneWithoutLocationNestedInput
   inventory?: Prisma.InventoryUncheckedUpdateManyWithoutLocationNestedInput
   incoming?: Prisma.StockMovementUncheckedUpdateManyWithoutToLocationNestedInput
   shipmentItems?: Prisma.ShipmentItemUncheckedUpdateManyWithoutLocationNestedInput
@@ -1443,6 +1584,9 @@ export type WarehouseLocationUpdateWithoutIncomingInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUpdateOneWithoutLocationNestedInput
   warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutLocationsNestedInput
   inventory?: Prisma.InventoryUpdateManyWithoutLocationNestedInput
   outgoing?: Prisma.StockMovementUpdateManyWithoutFromLocationNestedInput
@@ -1466,8 +1610,359 @@ export type WarehouseLocationUncheckedUpdateWithoutIncomingInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUncheckedUpdateOneWithoutLocationNestedInput
   inventory?: Prisma.InventoryUncheckedUpdateManyWithoutLocationNestedInput
   outgoing?: Prisma.StockMovementUncheckedUpdateManyWithoutFromLocationNestedInput
+  shipmentItems?: Prisma.ShipmentItemUncheckedUpdateManyWithoutLocationNestedInput
+  goodsReceiptItems?: Prisma.GoodsReceiptItemUncheckedUpdateManyWithoutLocationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type WarehouseLocationCreateWithoutCameraConfigurationsInput = {
+  id?: string
+  code: string
+  name?: string | null
+  type?: $Enums.LocationType
+  zone?: string | null
+  aisle?: string | null
+  rack?: string | null
+  shelf?: string | null
+  bin?: string | null
+  capacity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeCreateNestedOneWithoutLocationInput
+  warehouse: Prisma.WarehouseCreateNestedOneWithoutLocationsInput
+  inventory?: Prisma.InventoryCreateNestedManyWithoutLocationInput
+  outgoing?: Prisma.StockMovementCreateNestedManyWithoutFromLocationInput
+  incoming?: Prisma.StockMovementCreateNestedManyWithoutToLocationInput
+  shipmentItems?: Prisma.ShipmentItemCreateNestedManyWithoutLocationInput
+  goodsReceiptItems?: Prisma.GoodsReceiptItemCreateNestedManyWithoutLocationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutLocationInput
+}
+
+export type WarehouseLocationUncheckedCreateWithoutCameraConfigurationsInput = {
+  id?: string
+  warehouseId: string
+  code: string
+  name?: string | null
+  type?: $Enums.LocationType
+  zone?: string | null
+  aisle?: string | null
+  rack?: string | null
+  shelf?: string | null
+  bin?: string | null
+  capacity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeUncheckedCreateNestedOneWithoutLocationInput
+  inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutLocationInput
+  outgoing?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFromLocationInput
+  incoming?: Prisma.StockMovementUncheckedCreateNestedManyWithoutToLocationInput
+  shipmentItems?: Prisma.ShipmentItemUncheckedCreateNestedManyWithoutLocationInput
+  goodsReceiptItems?: Prisma.GoodsReceiptItemUncheckedCreateNestedManyWithoutLocationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type WarehouseLocationCreateOrConnectWithoutCameraConfigurationsInput = {
+  where: Prisma.WarehouseLocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.WarehouseLocationCreateWithoutCameraConfigurationsInput, Prisma.WarehouseLocationUncheckedCreateWithoutCameraConfigurationsInput>
+}
+
+export type WarehouseLocationUpsertWithoutCameraConfigurationsInput = {
+  update: Prisma.XOR<Prisma.WarehouseLocationUpdateWithoutCameraConfigurationsInput, Prisma.WarehouseLocationUncheckedUpdateWithoutCameraConfigurationsInput>
+  create: Prisma.XOR<Prisma.WarehouseLocationCreateWithoutCameraConfigurationsInput, Prisma.WarehouseLocationUncheckedCreateWithoutCameraConfigurationsInput>
+  where?: Prisma.WarehouseLocationWhereInput
+}
+
+export type WarehouseLocationUpdateToOneWithWhereWithoutCameraConfigurationsInput = {
+  where?: Prisma.WarehouseLocationWhereInput
+  data: Prisma.XOR<Prisma.WarehouseLocationUpdateWithoutCameraConfigurationsInput, Prisma.WarehouseLocationUncheckedUpdateWithoutCameraConfigurationsInput>
+}
+
+export type WarehouseLocationUpdateWithoutCameraConfigurationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aisle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rack?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUpdateOneWithoutLocationNestedInput
+  warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutLocationsNestedInput
+  inventory?: Prisma.InventoryUpdateManyWithoutLocationNestedInput
+  outgoing?: Prisma.StockMovementUpdateManyWithoutFromLocationNestedInput
+  incoming?: Prisma.StockMovementUpdateManyWithoutToLocationNestedInput
+  shipmentItems?: Prisma.ShipmentItemUpdateManyWithoutLocationNestedInput
+  goodsReceiptItems?: Prisma.GoodsReceiptItemUpdateManyWithoutLocationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutLocationNestedInput
+}
+
+export type WarehouseLocationUncheckedUpdateWithoutCameraConfigurationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aisle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rack?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUncheckedUpdateOneWithoutLocationNestedInput
+  inventory?: Prisma.InventoryUncheckedUpdateManyWithoutLocationNestedInput
+  outgoing?: Prisma.StockMovementUncheckedUpdateManyWithoutFromLocationNestedInput
+  incoming?: Prisma.StockMovementUncheckedUpdateManyWithoutToLocationNestedInput
+  shipmentItems?: Prisma.ShipmentItemUncheckedUpdateManyWithoutLocationNestedInput
+  goodsReceiptItems?: Prisma.GoodsReceiptItemUncheckedUpdateManyWithoutLocationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type WarehouseLocationCreateWithoutInventoryDiscrepanciesInput = {
+  id?: string
+  code: string
+  name?: string | null
+  type?: $Enums.LocationType
+  zone?: string | null
+  aisle?: string | null
+  rack?: string | null
+  shelf?: string | null
+  bin?: string | null
+  capacity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeCreateNestedOneWithoutLocationInput
+  warehouse: Prisma.WarehouseCreateNestedOneWithoutLocationsInput
+  inventory?: Prisma.InventoryCreateNestedManyWithoutLocationInput
+  outgoing?: Prisma.StockMovementCreateNestedManyWithoutFromLocationInput
+  incoming?: Prisma.StockMovementCreateNestedManyWithoutToLocationInput
+  shipmentItems?: Prisma.ShipmentItemCreateNestedManyWithoutLocationInput
+  goodsReceiptItems?: Prisma.GoodsReceiptItemCreateNestedManyWithoutLocationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutLocationInput
+}
+
+export type WarehouseLocationUncheckedCreateWithoutInventoryDiscrepanciesInput = {
+  id?: string
+  warehouseId: string
+  code: string
+  name?: string | null
+  type?: $Enums.LocationType
+  zone?: string | null
+  aisle?: string | null
+  rack?: string | null
+  shelf?: string | null
+  bin?: string | null
+  capacity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutLocationInput
+  qrCode?: Prisma.QrCodeUncheckedCreateNestedOneWithoutLocationInput
+  inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutLocationInput
+  outgoing?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFromLocationInput
+  incoming?: Prisma.StockMovementUncheckedCreateNestedManyWithoutToLocationInput
+  shipmentItems?: Prisma.ShipmentItemUncheckedCreateNestedManyWithoutLocationInput
+  goodsReceiptItems?: Prisma.GoodsReceiptItemUncheckedCreateNestedManyWithoutLocationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type WarehouseLocationCreateOrConnectWithoutInventoryDiscrepanciesInput = {
+  where: Prisma.WarehouseLocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.WarehouseLocationCreateWithoutInventoryDiscrepanciesInput, Prisma.WarehouseLocationUncheckedCreateWithoutInventoryDiscrepanciesInput>
+}
+
+export type WarehouseLocationUpsertWithoutInventoryDiscrepanciesInput = {
+  update: Prisma.XOR<Prisma.WarehouseLocationUpdateWithoutInventoryDiscrepanciesInput, Prisma.WarehouseLocationUncheckedUpdateWithoutInventoryDiscrepanciesInput>
+  create: Prisma.XOR<Prisma.WarehouseLocationCreateWithoutInventoryDiscrepanciesInput, Prisma.WarehouseLocationUncheckedCreateWithoutInventoryDiscrepanciesInput>
+  where?: Prisma.WarehouseLocationWhereInput
+}
+
+export type WarehouseLocationUpdateToOneWithWhereWithoutInventoryDiscrepanciesInput = {
+  where?: Prisma.WarehouseLocationWhereInput
+  data: Prisma.XOR<Prisma.WarehouseLocationUpdateWithoutInventoryDiscrepanciesInput, Prisma.WarehouseLocationUncheckedUpdateWithoutInventoryDiscrepanciesInput>
+}
+
+export type WarehouseLocationUpdateWithoutInventoryDiscrepanciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aisle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rack?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUpdateOneWithoutLocationNestedInput
+  warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutLocationsNestedInput
+  inventory?: Prisma.InventoryUpdateManyWithoutLocationNestedInput
+  outgoing?: Prisma.StockMovementUpdateManyWithoutFromLocationNestedInput
+  incoming?: Prisma.StockMovementUpdateManyWithoutToLocationNestedInput
+  shipmentItems?: Prisma.ShipmentItemUpdateManyWithoutLocationNestedInput
+  goodsReceiptItems?: Prisma.GoodsReceiptItemUpdateManyWithoutLocationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutLocationNestedInput
+}
+
+export type WarehouseLocationUncheckedUpdateWithoutInventoryDiscrepanciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aisle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rack?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUncheckedUpdateOneWithoutLocationNestedInput
+  inventory?: Prisma.InventoryUncheckedUpdateManyWithoutLocationNestedInput
+  outgoing?: Prisma.StockMovementUncheckedUpdateManyWithoutFromLocationNestedInput
+  incoming?: Prisma.StockMovementUncheckedUpdateManyWithoutToLocationNestedInput
+  shipmentItems?: Prisma.ShipmentItemUncheckedUpdateManyWithoutLocationNestedInput
+  goodsReceiptItems?: Prisma.GoodsReceiptItemUncheckedUpdateManyWithoutLocationNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type WarehouseLocationCreateWithoutQrCodeInput = {
+  id?: string
+  code: string
+  name?: string | null
+  type?: $Enums.LocationType
+  zone?: string | null
+  aisle?: string | null
+  rack?: string | null
+  shelf?: string | null
+  bin?: string | null
+  capacity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyCreateNestedManyWithoutLocationInput
+  warehouse: Prisma.WarehouseCreateNestedOneWithoutLocationsInput
+  inventory?: Prisma.InventoryCreateNestedManyWithoutLocationInput
+  outgoing?: Prisma.StockMovementCreateNestedManyWithoutFromLocationInput
+  incoming?: Prisma.StockMovementCreateNestedManyWithoutToLocationInput
+  shipmentItems?: Prisma.ShipmentItemCreateNestedManyWithoutLocationInput
+  goodsReceiptItems?: Prisma.GoodsReceiptItemCreateNestedManyWithoutLocationInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutLocationInput
+}
+
+export type WarehouseLocationUncheckedCreateWithoutQrCodeInput = {
+  id?: string
+  warehouseId: string
+  code: string
+  name?: string | null
+  type?: $Enums.LocationType
+  zone?: string | null
+  aisle?: string | null
+  rack?: string | null
+  shelf?: string | null
+  bin?: string | null
+  capacity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedCreateNestedManyWithoutLocationInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedCreateNestedManyWithoutLocationInput
+  inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutLocationInput
+  outgoing?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFromLocationInput
+  incoming?: Prisma.StockMovementUncheckedCreateNestedManyWithoutToLocationInput
+  shipmentItems?: Prisma.ShipmentItemUncheckedCreateNestedManyWithoutLocationInput
+  goodsReceiptItems?: Prisma.GoodsReceiptItemUncheckedCreateNestedManyWithoutLocationInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type WarehouseLocationCreateOrConnectWithoutQrCodeInput = {
+  where: Prisma.WarehouseLocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.WarehouseLocationCreateWithoutQrCodeInput, Prisma.WarehouseLocationUncheckedCreateWithoutQrCodeInput>
+}
+
+export type WarehouseLocationUpsertWithoutQrCodeInput = {
+  update: Prisma.XOR<Prisma.WarehouseLocationUpdateWithoutQrCodeInput, Prisma.WarehouseLocationUncheckedUpdateWithoutQrCodeInput>
+  create: Prisma.XOR<Prisma.WarehouseLocationCreateWithoutQrCodeInput, Prisma.WarehouseLocationUncheckedCreateWithoutQrCodeInput>
+  where?: Prisma.WarehouseLocationWhereInput
+}
+
+export type WarehouseLocationUpdateToOneWithWhereWithoutQrCodeInput = {
+  where?: Prisma.WarehouseLocationWhereInput
+  data: Prisma.XOR<Prisma.WarehouseLocationUpdateWithoutQrCodeInput, Prisma.WarehouseLocationUncheckedUpdateWithoutQrCodeInput>
+}
+
+export type WarehouseLocationUpdateWithoutQrCodeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aisle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rack?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUpdateManyWithoutLocationNestedInput
+  warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutLocationsNestedInput
+  inventory?: Prisma.InventoryUpdateManyWithoutLocationNestedInput
+  outgoing?: Prisma.StockMovementUpdateManyWithoutFromLocationNestedInput
+  incoming?: Prisma.StockMovementUpdateManyWithoutToLocationNestedInput
+  shipmentItems?: Prisma.ShipmentItemUpdateManyWithoutLocationNestedInput
+  goodsReceiptItems?: Prisma.GoodsReceiptItemUpdateManyWithoutLocationNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutLocationNestedInput
+}
+
+export type WarehouseLocationUncheckedUpdateWithoutQrCodeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aisle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rack?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedUpdateManyWithoutLocationNestedInput
+  inventory?: Prisma.InventoryUncheckedUpdateManyWithoutLocationNestedInput
+  outgoing?: Prisma.StockMovementUncheckedUpdateManyWithoutFromLocationNestedInput
+  incoming?: Prisma.StockMovementUncheckedUpdateManyWithoutToLocationNestedInput
   shipmentItems?: Prisma.ShipmentItemUncheckedUpdateManyWithoutLocationNestedInput
   goodsReceiptItems?: Prisma.GoodsReceiptItemUncheckedUpdateManyWithoutLocationNestedInput
   stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutLocationNestedInput
@@ -1503,6 +1998,9 @@ export type WarehouseLocationUpdateWithoutWarehouseInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUpdateOneWithoutLocationNestedInput
   inventory?: Prisma.InventoryUpdateManyWithoutLocationNestedInput
   outgoing?: Prisma.StockMovementUpdateManyWithoutFromLocationNestedInput
   incoming?: Prisma.StockMovementUpdateManyWithoutToLocationNestedInput
@@ -1525,6 +2023,9 @@ export type WarehouseLocationUncheckedUpdateWithoutWarehouseInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cameraConfigurations?: Prisma.CameraConfigurationUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryDiscrepancies?: Prisma.InventoryDiscrepancyUncheckedUpdateManyWithoutLocationNestedInput
+  qrCode?: Prisma.QrCodeUncheckedUpdateOneWithoutLocationNestedInput
   inventory?: Prisma.InventoryUncheckedUpdateManyWithoutLocationNestedInput
   outgoing?: Prisma.StockMovementUncheckedUpdateManyWithoutFromLocationNestedInput
   incoming?: Prisma.StockMovementUncheckedUpdateManyWithoutToLocationNestedInput
@@ -1555,6 +2056,8 @@ export type WarehouseLocationUncheckedUpdateManyWithoutWarehouseInput = {
  */
 
 export type WarehouseLocationCountOutputType = {
+  cameraConfigurations: number
+  inventoryDiscrepancies: number
   inventory: number
   outgoing: number
   incoming: number
@@ -1564,6 +2067,8 @@ export type WarehouseLocationCountOutputType = {
 }
 
 export type WarehouseLocationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  cameraConfigurations?: boolean | WarehouseLocationCountOutputTypeCountCameraConfigurationsArgs
+  inventoryDiscrepancies?: boolean | WarehouseLocationCountOutputTypeCountInventoryDiscrepanciesArgs
   inventory?: boolean | WarehouseLocationCountOutputTypeCountInventoryArgs
   outgoing?: boolean | WarehouseLocationCountOutputTypeCountOutgoingArgs
   incoming?: boolean | WarehouseLocationCountOutputTypeCountIncomingArgs
@@ -1580,6 +2085,20 @@ export type WarehouseLocationCountOutputTypeDefaultArgs<ExtArgs extends runtime.
    * Select specific fields to fetch from the WarehouseLocationCountOutputType
    */
   select?: Prisma.WarehouseLocationCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * WarehouseLocationCountOutputType without action
+ */
+export type WarehouseLocationCountOutputTypeCountCameraConfigurationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CameraConfigurationWhereInput
+}
+
+/**
+ * WarehouseLocationCountOutputType without action
+ */
+export type WarehouseLocationCountOutputTypeCountInventoryDiscrepanciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InventoryDiscrepancyWhereInput
 }
 
 /**
@@ -1640,6 +2159,9 @@ export type WarehouseLocationSelect<ExtArgs extends runtime.Types.Extensions.Int
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  cameraConfigurations?: boolean | Prisma.WarehouseLocation$cameraConfigurationsArgs<ExtArgs>
+  inventoryDiscrepancies?: boolean | Prisma.WarehouseLocation$inventoryDiscrepanciesArgs<ExtArgs>
+  qrCode?: boolean | Prisma.WarehouseLocation$qrCodeArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
   inventory?: boolean | Prisma.WarehouseLocation$inventoryArgs<ExtArgs>
   outgoing?: boolean | Prisma.WarehouseLocation$outgoingArgs<ExtArgs>
@@ -1705,6 +2227,9 @@ export type WarehouseLocationSelectScalar = {
 
 export type WarehouseLocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "warehouseId" | "code" | "name" | "type" | "zone" | "aisle" | "rack" | "shelf" | "bin" | "capacity" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["warehouseLocation"]>
 export type WarehouseLocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  cameraConfigurations?: boolean | Prisma.WarehouseLocation$cameraConfigurationsArgs<ExtArgs>
+  inventoryDiscrepancies?: boolean | Prisma.WarehouseLocation$inventoryDiscrepanciesArgs<ExtArgs>
+  qrCode?: boolean | Prisma.WarehouseLocation$qrCodeArgs<ExtArgs>
   warehouse?: boolean | Prisma.WarehouseDefaultArgs<ExtArgs>
   inventory?: boolean | Prisma.WarehouseLocation$inventoryArgs<ExtArgs>
   outgoing?: boolean | Prisma.WarehouseLocation$outgoingArgs<ExtArgs>
@@ -1724,6 +2249,9 @@ export type WarehouseLocationIncludeUpdateManyAndReturn<ExtArgs extends runtime.
 export type $WarehouseLocationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "WarehouseLocation"
   objects: {
+    cameraConfigurations: Prisma.$CameraConfigurationPayload<ExtArgs>[]
+    inventoryDiscrepancies: Prisma.$InventoryDiscrepancyPayload<ExtArgs>[]
+    qrCode: Prisma.$QrCodePayload<ExtArgs> | null
     warehouse: Prisma.$WarehousePayload<ExtArgs>
     inventory: Prisma.$InventoryPayload<ExtArgs>[]
     outgoing: Prisma.$StockMovementPayload<ExtArgs>[]
@@ -2141,6 +2669,9 @@ readonly fields: WarehouseLocationFieldRefs;
  */
 export interface Prisma__WarehouseLocationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  cameraConfigurations<T extends Prisma.WarehouseLocation$cameraConfigurationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WarehouseLocation$cameraConfigurationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CameraConfigurationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inventoryDiscrepancies<T extends Prisma.WarehouseLocation$inventoryDiscrepanciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WarehouseLocation$inventoryDiscrepanciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryDiscrepancyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  qrCode<T extends Prisma.WarehouseLocation$qrCodeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WarehouseLocation$qrCodeArgs<ExtArgs>>): Prisma.Prisma__QrCodeClient<runtime.Types.Result.GetResult<Prisma.$QrCodePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   warehouse<T extends Prisma.WarehouseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WarehouseDefaultArgs<ExtArgs>>): Prisma.Prisma__WarehouseClient<runtime.Types.Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   inventory<T extends Prisma.WarehouseLocation$inventoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WarehouseLocation$inventoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   outgoing<T extends Prisma.WarehouseLocation$outgoingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WarehouseLocation$outgoingArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2589,6 +3120,73 @@ export type WarehouseLocationDeleteManyArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many WarehouseLocations to delete.
    */
   limit?: number
+}
+
+/**
+ * WarehouseLocation.cameraConfigurations
+ */
+export type WarehouseLocation$cameraConfigurationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CameraConfiguration
+   */
+  select?: Prisma.CameraConfigurationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CameraConfiguration
+   */
+  omit?: Prisma.CameraConfigurationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CameraConfigurationInclude<ExtArgs> | null
+  where?: Prisma.CameraConfigurationWhereInput
+  orderBy?: Prisma.CameraConfigurationOrderByWithRelationInput | Prisma.CameraConfigurationOrderByWithRelationInput[]
+  cursor?: Prisma.CameraConfigurationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CameraConfigurationScalarFieldEnum | Prisma.CameraConfigurationScalarFieldEnum[]
+}
+
+/**
+ * WarehouseLocation.inventoryDiscrepancies
+ */
+export type WarehouseLocation$inventoryDiscrepanciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InventoryDiscrepancy
+   */
+  select?: Prisma.InventoryDiscrepancySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InventoryDiscrepancy
+   */
+  omit?: Prisma.InventoryDiscrepancyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InventoryDiscrepancyInclude<ExtArgs> | null
+  where?: Prisma.InventoryDiscrepancyWhereInput
+  orderBy?: Prisma.InventoryDiscrepancyOrderByWithRelationInput | Prisma.InventoryDiscrepancyOrderByWithRelationInput[]
+  cursor?: Prisma.InventoryDiscrepancyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InventoryDiscrepancyScalarFieldEnum | Prisma.InventoryDiscrepancyScalarFieldEnum[]
+}
+
+/**
+ * WarehouseLocation.qrCode
+ */
+export type WarehouseLocation$qrCodeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the QrCode
+   */
+  select?: Prisma.QrCodeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the QrCode
+   */
+  omit?: Prisma.QrCodeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QrCodeInclude<ExtArgs> | null
+  where?: Prisma.QrCodeWhereInput
 }
 
 /**

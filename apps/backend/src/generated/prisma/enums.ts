@@ -90,3 +90,131 @@ export const StockCountStatus = {
 } as const
 
 export type StockCountStatus = (typeof StockCountStatus)[keyof typeof StockCountStatus]
+
+
+export const ImportStatus = {
+  PROCESSING: 'PROCESSING',
+  COMPLETED: 'COMPLETED',
+  PARTIAL: 'PARTIAL',
+  FAILED: 'FAILED'
+} as const
+
+export type ImportStatus = (typeof ImportStatus)[keyof typeof ImportStatus]
+
+
+export const ImportJobStatus = {
+  QUEUED: 'QUEUED',
+  PROCESSING: 'PROCESSING',
+  CANCEL_REQUESTED: 'CANCEL_REQUESTED',
+  COMPLETED: 'COMPLETED',
+  PARTIAL: 'PARTIAL',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type ImportJobStatus = (typeof ImportJobStatus)[keyof typeof ImportJobStatus]
+
+
+export const QrScanStatus = {
+  SUCCESS: 'SUCCESS',
+  INACTIVE: 'INACTIVE',
+  UNKNOWN: 'UNKNOWN',
+  INVALID: 'INVALID'
+} as const
+
+export type QrScanStatus = (typeof QrScanStatus)[keyof typeof QrScanStatus]
+
+
+export const AutomationEventType = {
+  INVENTORY_LOW_STOCK: 'INVENTORY_LOW_STOCK',
+  INVENTORY_DISCREPANCY: 'INVENTORY_DISCREPANCY',
+  PURCHASE_RECOMMENDATION: 'PURCHASE_RECOMMENDATION',
+  SHIPMENT_EXCEPTION: 'SHIPMENT_EXCEPTION',
+  RECEIVING_DISCREPANCY: 'RECEIVING_DISCREPANCY',
+  VISION_DETECTION: 'VISION_DETECTION',
+  RACK_OCCUPANCY_ALERT: 'RACK_OCCUPANCY_ALERT',
+  DAILY_REPORT: 'DAILY_REPORT'
+} as const
+
+export type AutomationEventType = (typeof AutomationEventType)[keyof typeof AutomationEventType]
+
+
+export const AutomationEventStatus = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED'
+} as const
+
+export type AutomationEventStatus = (typeof AutomationEventStatus)[keyof typeof AutomationEventStatus]
+
+
+export const AutomationExecutionStatus = {
+  PENDING: 'PENDING',
+  RUNNING: 'RUNNING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+  RETRYING: 'RETRYING'
+} as const
+
+export type AutomationExecutionStatus = (typeof AutomationExecutionStatus)[keyof typeof AutomationExecutionStatus]
+
+
+export const AutomationApprovalStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type AutomationApprovalStatus = (typeof AutomationApprovalStatus)[keyof typeof AutomationApprovalStatus]
+
+
+export const VisionDetectionType = {
+  OBJECT_DETECTED: 'OBJECT_DETECTED',
+  RACK_OCCUPANCY: 'RACK_OCCUPANCY',
+  WRONG_ZONE: 'WRONG_ZONE',
+  RECEIVING_VERIFICATION: 'RECEIVING_VERIFICATION',
+  STOCK_DISCREPANCY: 'STOCK_DISCREPANCY'
+} as const
+
+export type VisionDetectionType = (typeof VisionDetectionType)[keyof typeof VisionDetectionType]
+
+
+export const CameraType = {
+  RTSP: 'RTSP',
+  HTTP: 'HTTP',
+  USB: 'USB',
+  FILE: 'FILE'
+} as const
+
+export type CameraType = (typeof CameraType)[keyof typeof CameraType]
+
+
+export const CameraStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  ERROR: 'ERROR'
+} as const
+
+export type CameraStatus = (typeof CameraStatus)[keyof typeof CameraStatus]
+
+
+export const InventoryDiscrepancyStatus = {
+  DETECTED: 'DETECTED',
+  CONFIRMED: 'CONFIRMED',
+  RESOLVED: 'RESOLVED',
+  FALSE_POSITIVE: 'FALSE_POSITIVE'
+} as const
+
+export type InventoryDiscrepancyStatus = (typeof InventoryDiscrepancyStatus)[keyof typeof InventoryDiscrepancyStatus]
+
+
+export const AutomationIntegrationType = {
+  N8N: 'N8N',
+  VISION_AI: 'VISION_AI',
+  EMAIL: 'EMAIL',
+  AI_PROVIDER: 'AI_PROVIDER'
+} as const
+
+export type AutomationIntegrationType = (typeof AutomationIntegrationType)[keyof typeof AutomationIntegrationType]

@@ -68,6 +68,30 @@ enum StockCountStatus {
   POSTED
   CANCELLED
 }
+enum ImportStatus {
+  PROCESSING
+  COMPLETED
+  PARTIAL
+  FAILED
+}
+
+enum ImportJobStatus {
+  QUEUED
+  PROCESSING
+  CANCEL_REQUESTED
+  COMPLETED
+  PARTIAL
+  FAILED
+  CANCELLED
+}
+
+enum QrScanStatus {
+  SUCCESS
+  INACTIVE
+  UNKNOWN
+  INVALID
+}
+
 model User {
   id           String          @id @default(uuid())
   name         String
@@ -83,6 +107,12 @@ model User {
   approvedStockCounts StockCount[] @relation("StockCountApprovedBy")
   stockCountEvents StockCountEvent[] @relation("StockCountEventActor")
   sessions AuthSession[]
+  createdQrCodes QrCode[] @relation("QrCodeCreatedBy")
+  qrScans QrScanLog[] @relation("QrScanActor")
+  importHistory ImportHistory[]
+  importJobs ImportJob[]
+  automationApprovalsRequested AutomationApproval[] @relation("AutomationApprovalRequester")
+  automationApprovalsGiven AutomationApproval[] @relation("AutomationApprovalApprover")
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
 }
@@ -106,6 +136,9 @@ model SystemSetting {
 }
 
 model Warehouse {
+  automationEvents AutomationEvent[]
+  importJobs ImportJob[]
+  cameraConfigurations CameraConfiguration[]
   id             String             @id @default(uuid())
   code           String             @unique
   name           String
@@ -120,6 +153,9 @@ model Warehouse {
 }
 
 model WarehouseLocation {
+  cameraConfigurations CameraConfiguration[]
+  inventoryDiscrepancies InventoryDiscrepancy[]
+  qrCode QrCode?
   id           String          @id @default(uuid())
   warehouseId  String
   code         String
@@ -146,6 +182,8 @@ model WarehouseLocation {
 }
 
 model Product {
+  inventoryDiscrepancies InventoryDiscrepancy[]
+  qrCode QrCode?
   id                String             @id @default(uuid())
   sku               String             @unique
   productCode       String?            @unique
@@ -458,4 +496,287 @@ model StockMovement {
 
   @@index([productId, createdAt])
   @@index([warehouseId, createdAt])
+}
+enum AutomationEventType {
+  INVENTORY_LOW_STOCK
+  INVENTORY_DISCREPANCY
+  PURCHASE_RECOMMENDATION
+  SHIPMENT_EXCEPTION
+  RECEIVING_DISCREPANCY
+  VISION_DETECTION
+  RACK_OCCUPANCY_ALERT
+  DAILY_REPORT
+}
+
+enum AutomationEventStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum AutomationExecutionStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+  RETRYING
+}
+
+enum AutomationApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  EXPIRED
+}
+
+enum VisionDetectionType {
+  OBJECT_DETECTED
+  RACK_OCCUPANCY
+  WRONG_ZONE
+  RECEIVING_VERIFICATION
+  STOCK_DISCREPANCY
+}
+
+enum CameraType {
+  RTSP
+  HTTP
+  USB
+  FILE
+}
+
+enum CameraStatus {
+  ACTIVE
+  INACTIVE
+  ERROR
+}
+
+enum InventoryDiscrepancyStatus {
+  DETECTED
+  CONFIRMED
+  RESOLVED
+  FALSE_POSITIVE
+}
+
+enum AutomationIntegrationType {
+  N8N
+  VISION_AI
+  EMAIL
+  AI_PROVIDER
+}
+
+model AutomationEvent {
+  id          String                @id @default(uuid())
+  type        AutomationEventType
+  payload     Json                  @default("{}")
+  warehouseId String?
+  status      AutomationEventStatus @default(PENDING)
+  createdAt   DateTime              @default(now())
+  processedAt DateTime?
+  warehouse   Warehouse?            @relation(fields: [warehouseId], references: [id], onDelete: SetNull)
+  executions  AutomationExecution[]
+  approvals   AutomationApproval[]
+
+  @@index([type, createdAt])
+  @@index([status, createdAt])
+  @@index([warehouseId, createdAt])
+}
+
+model AutomationExecution {
+  id          String                    @id @default(uuid())
+  eventId     String?
+  workflowId  String?
+  status      AutomationExecutionStatus @default(PENDING)
+  startedAt   DateTime                  @default(now())
+  completedAt DateTime?
+  result      Json?
+  error       String?
+  event       AutomationEvent?          @relation(fields: [eventId], references: [id], onDelete: SetNull)
+
+  @@index([eventId, startedAt])
+  @@index([status, startedAt])
+}
+
+model AutomationApproval {
+  id          String                    @id @default(uuid())
+  eventId     String?
+  type        String
+  requesterId String?
+  approverId  String?
+  status      AutomationApprovalStatus  @default(PENDING)
+  createdAt   DateTime                  @default(now())
+  resolvedAt  DateTime?
+  notes       String?
+  event       AutomationEvent?          @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  requester   User?                     @relation("AutomationApprovalRequester", fields: [requesterId], references: [id], onDelete: SetNull)
+  approver    User?                     @relation("AutomationApprovalApprover", fields: [approverId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([eventId, status])
+}
+
+model AutomationIntegration {
+  id        String                    @id @default(uuid())
+  type      AutomationIntegrationType
+  name      String
+  config    Json                      @default("{}")
+  isEnabled Boolean                   @default(false)
+  createdAt DateTime                  @default(now())
+  updatedAt DateTime                  @updatedAt
+
+  @@index([type, isEnabled])
+}
+
+model VisionDetection {
+  id         String               @id @default(uuid())
+  cameraId   String?
+  type       VisionDetectionType
+  entityType String?
+  entityId   String?
+  confidence Float                @default(0)
+  imageUrl   String?
+  metadata   Json                 @default("{}")
+  createdAt  DateTime             @default(now())
+  camera     CameraConfiguration? @relation(fields: [cameraId], references: [id], onDelete: SetNull)
+
+  @@index([type, createdAt])
+  @@index([cameraId, createdAt])
+}
+
+model CameraConfiguration {
+  id          String            @id @default(uuid())
+  name        String
+  type        CameraType
+  url         String
+  warehouseId String?
+  locationId  String?
+  status      CameraStatus      @default(INACTIVE)
+  config      Json              @default("{}")
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  warehouse   Warehouse?        @relation(fields: [warehouseId], references: [id], onDelete: SetNull)
+  location    WarehouseLocation? @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  detections  VisionDetection[]
+
+  @@index([warehouseId, status])
+}
+
+model InventoryDiscrepancy {
+  id          String                      @id @default(uuid())
+  productId   String?
+  locationId  String?
+  expectedQty Decimal                     @db.Decimal(12, 3)
+  detectedQty Decimal                     @db.Decimal(12, 3)
+  confidence  Float                       @default(0)
+  status      InventoryDiscrepancyStatus  @default(DETECTED)
+  createdAt   DateTime                    @default(now())
+  resolvedAt  DateTime?
+  product     Product?                    @relation(fields: [productId], references: [id], onDelete: SetNull)
+  location    WarehouseLocation?          @relation(fields: [locationId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([productId, locationId])
+}
+model ImportHistory {
+  id              String       @id
+  module          String
+  fileName        String
+  totalRows       Int
+  successfulRows  Int          @default(0)
+  failedRows      Int          @default(0)
+  status          ImportStatus @default(PROCESSING)
+  errors          Json         @default("[]")
+  affectedModules Json         @default("[]")
+  uploadedById    String?
+  uploadedAt      DateTime     @default(now())
+  completedAt     DateTime?
+  uploadedBy      User?        @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  @@index([uploadedAt])
+  @@index([uploadedById, uploadedAt])
+}
+
+model ImportJob {
+  id                String          @id @default(uuid())
+  module            String
+  sourceSystem      String?
+  fileName          String
+  objectKey         String          @unique
+  fileSha256        String
+  requestHash       String          @unique
+  fileSizeBytes     BigInt
+  mapping           Json            @default("{}")
+  warehouseId       String?
+  status            ImportJobStatus @default(QUEUED)
+  totalRows         Int             @default(0)
+  processedRows     Int             @default(0)
+  successfulRows    Int             @default(0)
+  failedRows        Int             @default(0)
+  skippedRows       Int             @default(0)
+  errors            Json            @default("[]")
+  errorReportKey    String?
+  attempts          Int             @default(0)
+  maxAttempts       Int             @default(3)
+  workerId          String?
+  lastError         String?
+  queuedAt          DateTime        @default(now())
+  startedAt         DateTime?
+  heartbeatAt       DateTime?
+  cancelRequestedAt DateTime?
+  completedAt       DateTime?
+  expiresAt         DateTime?
+  createdById       String?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  createdBy         User?           @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  warehouse         Warehouse?      @relation(fields: [warehouseId], references: [id], onDelete: SetNull)
+
+  @@index([status, queuedAt])
+  @@index([createdById, createdAt])
+  @@index([heartbeatAt])
+  @@index([expiresAt])
+}
+
+model QrCode {
+  id          String           @id @default(uuid())
+  productId   String?          @unique
+  locationId  String?          @unique
+  payload     String           @unique
+  isActive    Boolean          @default(true)
+  createdById String
+  scanCount   Int              @default(0)
+  lastScanAt  DateTime?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  product     Product?         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  location    WarehouseLocation? @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  createdBy   User             @relation("QrCodeCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  scans       QrScanLog[]
+
+  @@index([isActive, createdAt])
+  @@index([lastScanAt])
+}
+
+model QrScanLog {
+  id                  String        @id @default(uuid())
+  qrCodeId            String?
+  actorId             String
+  status              QrScanStatus
+  workflowReference   String?
+  scannedAt           DateTime      @default(now())
+  qrCode              QrCode?       @relation(fields: [qrCodeId], references: [id], onDelete: SetNull)
+  actor               User          @relation("QrScanActor", fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([qrCodeId, scannedAt])
+  @@index([actorId, scannedAt])
+  @@index([status, scannedAt])
+}
+
+model AuthRateLimitBucket {
+  key             String   @id
+  windowStartedAt DateTime @db.Timestamp(3)
+  attempts        Int      @default(0)
+  updatedAt       DateTime @updatedAt
+
+  @@index([windowStartedAt])
 }

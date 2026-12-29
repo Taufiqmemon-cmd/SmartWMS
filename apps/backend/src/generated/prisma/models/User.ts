@@ -221,6 +221,12 @@ export type UserWhereInput = {
   approvedStockCounts?: Prisma.StockCountListRelationFilter
   stockCountEvents?: Prisma.StockCountEventListRelationFilter
   sessions?: Prisma.AuthSessionListRelationFilter
+  createdQrCodes?: Prisma.QrCodeListRelationFilter
+  qrScans?: Prisma.QrScanLogListRelationFilter
+  importHistory?: Prisma.ImportHistoryListRelationFilter
+  importJobs?: Prisma.ImportJobListRelationFilter
+  automationApprovalsRequested?: Prisma.AutomationApprovalListRelationFilter
+  automationApprovalsGiven?: Prisma.AutomationApprovalListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -240,6 +246,12 @@ export type UserOrderByWithRelationInput = {
   approvedStockCounts?: Prisma.StockCountOrderByRelationAggregateInput
   stockCountEvents?: Prisma.StockCountEventOrderByRelationAggregateInput
   sessions?: Prisma.AuthSessionOrderByRelationAggregateInput
+  createdQrCodes?: Prisma.QrCodeOrderByRelationAggregateInput
+  qrScans?: Prisma.QrScanLogOrderByRelationAggregateInput
+  importHistory?: Prisma.ImportHistoryOrderByRelationAggregateInput
+  importJobs?: Prisma.ImportJobOrderByRelationAggregateInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalOrderByRelationAggregateInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -262,6 +274,12 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   approvedStockCounts?: Prisma.StockCountListRelationFilter
   stockCountEvents?: Prisma.StockCountEventListRelationFilter
   sessions?: Prisma.AuthSessionListRelationFilter
+  createdQrCodes?: Prisma.QrCodeListRelationFilter
+  qrScans?: Prisma.QrScanLogListRelationFilter
+  importHistory?: Prisma.ImportHistoryListRelationFilter
+  importJobs?: Prisma.ImportJobListRelationFilter
+  automationApprovalsRequested?: Prisma.AutomationApprovalListRelationFilter
+  automationApprovalsGiven?: Prisma.AutomationApprovalListRelationFilter
 }, "id" | "username" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -311,6 +329,12 @@ export type UserCreateInput = {
   approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
   stockCountEvents?: Prisma.StockCountEventCreateNestedManyWithoutActorInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalCreateNestedManyWithoutApproverInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -330,6 +354,12 @@ export type UserUncheckedCreateInput = {
   approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
   stockCountEvents?: Prisma.StockCountEventUncheckedCreateNestedManyWithoutActorInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeUncheckedCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogUncheckedCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryUncheckedCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutApproverInput
 }
 
 export type UserUpdateInput = {
@@ -349,6 +379,12 @@ export type UserUpdateInput = {
   approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
   stockCountEvents?: Prisma.StockCountEventUpdateManyWithoutActorNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUpdateManyWithoutApproverNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -368,6 +404,12 @@ export type UserUncheckedUpdateInput = {
   approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
   stockCountEvents?: Prisma.StockCountEventUncheckedUpdateManyWithoutActorNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUncheckedUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUncheckedUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUncheckedUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutApproverNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -574,6 +616,98 @@ export type UserUpdateOneRequiredWithoutMovementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMovementsInput, Prisma.UserUpdateWithoutMovementsInput>, Prisma.UserUncheckedUpdateWithoutMovementsInput>
 }
 
+export type UserCreateNestedOneWithoutAutomationApprovalsRequestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAutomationApprovalsRequestedInput, Prisma.UserUncheckedCreateWithoutAutomationApprovalsRequestedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAutomationApprovalsRequestedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutAutomationApprovalsGivenInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAutomationApprovalsGivenInput, Prisma.UserUncheckedCreateWithoutAutomationApprovalsGivenInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAutomationApprovalsGivenInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutAutomationApprovalsRequestedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAutomationApprovalsRequestedInput, Prisma.UserUncheckedCreateWithoutAutomationApprovalsRequestedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAutomationApprovalsRequestedInput
+  upsert?: Prisma.UserUpsertWithoutAutomationApprovalsRequestedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAutomationApprovalsRequestedInput, Prisma.UserUpdateWithoutAutomationApprovalsRequestedInput>, Prisma.UserUncheckedUpdateWithoutAutomationApprovalsRequestedInput>
+}
+
+export type UserUpdateOneWithoutAutomationApprovalsGivenNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAutomationApprovalsGivenInput, Prisma.UserUncheckedCreateWithoutAutomationApprovalsGivenInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAutomationApprovalsGivenInput
+  upsert?: Prisma.UserUpsertWithoutAutomationApprovalsGivenInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAutomationApprovalsGivenInput, Prisma.UserUpdateWithoutAutomationApprovalsGivenInput>, Prisma.UserUncheckedUpdateWithoutAutomationApprovalsGivenInput>
+}
+
+export type UserCreateNestedOneWithoutImportHistoryInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutImportHistoryInput, Prisma.UserUncheckedCreateWithoutImportHistoryInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutImportHistoryInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutImportHistoryNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutImportHistoryInput, Prisma.UserUncheckedCreateWithoutImportHistoryInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutImportHistoryInput
+  upsert?: Prisma.UserUpsertWithoutImportHistoryInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutImportHistoryInput, Prisma.UserUpdateWithoutImportHistoryInput>, Prisma.UserUncheckedUpdateWithoutImportHistoryInput>
+}
+
+export type UserCreateNestedOneWithoutImportJobsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutImportJobsInput, Prisma.UserUncheckedCreateWithoutImportJobsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutImportJobsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutImportJobsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutImportJobsInput, Prisma.UserUncheckedCreateWithoutImportJobsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutImportJobsInput
+  upsert?: Prisma.UserUpsertWithoutImportJobsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutImportJobsInput, Prisma.UserUpdateWithoutImportJobsInput>, Prisma.UserUncheckedUpdateWithoutImportJobsInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedQrCodesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedQrCodesInput, Prisma.UserUncheckedCreateWithoutCreatedQrCodesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedQrCodesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedQrCodesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedQrCodesInput, Prisma.UserUncheckedCreateWithoutCreatedQrCodesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedQrCodesInput
+  upsert?: Prisma.UserUpsertWithoutCreatedQrCodesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedQrCodesInput, Prisma.UserUpdateWithoutCreatedQrCodesInput>, Prisma.UserUncheckedUpdateWithoutCreatedQrCodesInput>
+}
+
+export type UserCreateNestedOneWithoutQrScansInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutQrScansInput, Prisma.UserUncheckedCreateWithoutQrScansInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutQrScansInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutQrScansNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutQrScansInput, Prisma.UserUncheckedCreateWithoutQrScansInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutQrScansInput
+  upsert?: Prisma.UserUpsertWithoutQrScansInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutQrScansInput, Prisma.UserUpdateWithoutQrScansInput>, Prisma.UserUncheckedUpdateWithoutQrScansInput>
+}
+
 export type UserCreateWithoutSessionsInput = {
   id?: string
   name: string
@@ -590,6 +724,12 @@ export type UserCreateWithoutSessionsInput = {
   createdStockCounts?: Prisma.StockCountCreateNestedManyWithoutCreatedByInput
   approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
   stockCountEvents?: Prisma.StockCountEventCreateNestedManyWithoutActorInput
+  createdQrCodes?: Prisma.QrCodeCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalCreateNestedManyWithoutApproverInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -608,6 +748,12 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   createdStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCreatedByInput
   approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
   stockCountEvents?: Prisma.StockCountEventUncheckedCreateNestedManyWithoutActorInput
+  createdQrCodes?: Prisma.QrCodeUncheckedCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogUncheckedCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryUncheckedCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutApproverInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -642,6 +788,12 @@ export type UserUpdateWithoutSessionsInput = {
   createdStockCounts?: Prisma.StockCountUpdateManyWithoutCreatedByNestedInput
   approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
   stockCountEvents?: Prisma.StockCountEventUpdateManyWithoutActorNestedInput
+  createdQrCodes?: Prisma.QrCodeUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUpdateManyWithoutApproverNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -660,6 +812,12 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   createdStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
   stockCountEvents?: Prisma.StockCountEventUncheckedUpdateManyWithoutActorNestedInput
+  createdQrCodes?: Prisma.QrCodeUncheckedUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUncheckedUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUncheckedUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutApproverNestedInput
 }
 
 export type UserCreateWithoutGoodsReceiptsInput = {
@@ -678,6 +836,12 @@ export type UserCreateWithoutGoodsReceiptsInput = {
   approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
   stockCountEvents?: Prisma.StockCountEventCreateNestedManyWithoutActorInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalCreateNestedManyWithoutApproverInput
 }
 
 export type UserUncheckedCreateWithoutGoodsReceiptsInput = {
@@ -696,6 +860,12 @@ export type UserUncheckedCreateWithoutGoodsReceiptsInput = {
   approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
   stockCountEvents?: Prisma.StockCountEventUncheckedCreateNestedManyWithoutActorInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeUncheckedCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogUncheckedCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryUncheckedCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutApproverInput
 }
 
 export type UserCreateOrConnectWithoutGoodsReceiptsInput = {
@@ -730,6 +900,12 @@ export type UserUpdateWithoutGoodsReceiptsInput = {
   approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
   stockCountEvents?: Prisma.StockCountEventUpdateManyWithoutActorNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUpdateManyWithoutApproverNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGoodsReceiptsInput = {
@@ -748,6 +924,12 @@ export type UserUncheckedUpdateWithoutGoodsReceiptsInput = {
   approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
   stockCountEvents?: Prisma.StockCountEventUncheckedUpdateManyWithoutActorNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUncheckedUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUncheckedUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUncheckedUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutApproverNestedInput
 }
 
 export type UserCreateWithoutShipmentEventsInput = {
@@ -766,6 +948,12 @@ export type UserCreateWithoutShipmentEventsInput = {
   approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
   stockCountEvents?: Prisma.StockCountEventCreateNestedManyWithoutActorInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalCreateNestedManyWithoutApproverInput
 }
 
 export type UserUncheckedCreateWithoutShipmentEventsInput = {
@@ -784,6 +972,12 @@ export type UserUncheckedCreateWithoutShipmentEventsInput = {
   approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
   stockCountEvents?: Prisma.StockCountEventUncheckedCreateNestedManyWithoutActorInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeUncheckedCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogUncheckedCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryUncheckedCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutApproverInput
 }
 
 export type UserCreateOrConnectWithoutShipmentEventsInput = {
@@ -818,6 +1012,12 @@ export type UserUpdateWithoutShipmentEventsInput = {
   approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
   stockCountEvents?: Prisma.StockCountEventUpdateManyWithoutActorNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUpdateManyWithoutApproverNestedInput
 }
 
 export type UserUncheckedUpdateWithoutShipmentEventsInput = {
@@ -836,6 +1036,12 @@ export type UserUncheckedUpdateWithoutShipmentEventsInput = {
   approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
   stockCountEvents?: Prisma.StockCountEventUncheckedUpdateManyWithoutActorNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUncheckedUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUncheckedUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUncheckedUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutApproverNestedInput
 }
 
 export type UserCreateWithoutCreatedStockCountsInput = {
@@ -854,6 +1060,12 @@ export type UserCreateWithoutCreatedStockCountsInput = {
   approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
   stockCountEvents?: Prisma.StockCountEventCreateNestedManyWithoutActorInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalCreateNestedManyWithoutApproverInput
 }
 
 export type UserUncheckedCreateWithoutCreatedStockCountsInput = {
@@ -872,6 +1084,12 @@ export type UserUncheckedCreateWithoutCreatedStockCountsInput = {
   approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
   stockCountEvents?: Prisma.StockCountEventUncheckedCreateNestedManyWithoutActorInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeUncheckedCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogUncheckedCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryUncheckedCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutApproverInput
 }
 
 export type UserCreateOrConnectWithoutCreatedStockCountsInput = {
@@ -895,6 +1113,12 @@ export type UserCreateWithoutApprovedStockCountsInput = {
   createdStockCounts?: Prisma.StockCountCreateNestedManyWithoutCreatedByInput
   stockCountEvents?: Prisma.StockCountEventCreateNestedManyWithoutActorInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalCreateNestedManyWithoutApproverInput
 }
 
 export type UserUncheckedCreateWithoutApprovedStockCountsInput = {
@@ -913,6 +1137,12 @@ export type UserUncheckedCreateWithoutApprovedStockCountsInput = {
   createdStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCreatedByInput
   stockCountEvents?: Prisma.StockCountEventUncheckedCreateNestedManyWithoutActorInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeUncheckedCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogUncheckedCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryUncheckedCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutApproverInput
 }
 
 export type UserCreateOrConnectWithoutApprovedStockCountsInput = {
@@ -947,6 +1177,12 @@ export type UserUpdateWithoutCreatedStockCountsInput = {
   approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
   stockCountEvents?: Prisma.StockCountEventUpdateManyWithoutActorNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUpdateManyWithoutApproverNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedStockCountsInput = {
@@ -965,6 +1201,12 @@ export type UserUncheckedUpdateWithoutCreatedStockCountsInput = {
   approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
   stockCountEvents?: Prisma.StockCountEventUncheckedUpdateManyWithoutActorNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUncheckedUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUncheckedUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUncheckedUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutApproverNestedInput
 }
 
 export type UserUpsertWithoutApprovedStockCountsInput = {
@@ -994,6 +1236,12 @@ export type UserUpdateWithoutApprovedStockCountsInput = {
   createdStockCounts?: Prisma.StockCountUpdateManyWithoutCreatedByNestedInput
   stockCountEvents?: Prisma.StockCountEventUpdateManyWithoutActorNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUpdateManyWithoutApproverNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedStockCountsInput = {
@@ -1012,6 +1260,12 @@ export type UserUncheckedUpdateWithoutApprovedStockCountsInput = {
   createdStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCreatedByNestedInput
   stockCountEvents?: Prisma.StockCountEventUncheckedUpdateManyWithoutActorNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUncheckedUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUncheckedUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUncheckedUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutApproverNestedInput
 }
 
 export type UserCreateWithoutStockCountEventsInput = {
@@ -1030,6 +1284,12 @@ export type UserCreateWithoutStockCountEventsInput = {
   createdStockCounts?: Prisma.StockCountCreateNestedManyWithoutCreatedByInput
   approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalCreateNestedManyWithoutApproverInput
 }
 
 export type UserUncheckedCreateWithoutStockCountEventsInput = {
@@ -1048,6 +1308,12 @@ export type UserUncheckedCreateWithoutStockCountEventsInput = {
   createdStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCreatedByInput
   approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeUncheckedCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogUncheckedCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryUncheckedCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutApproverInput
 }
 
 export type UserCreateOrConnectWithoutStockCountEventsInput = {
@@ -1082,6 +1348,12 @@ export type UserUpdateWithoutStockCountEventsInput = {
   createdStockCounts?: Prisma.StockCountUpdateManyWithoutCreatedByNestedInput
   approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUpdateManyWithoutApproverNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStockCountEventsInput = {
@@ -1100,6 +1372,12 @@ export type UserUncheckedUpdateWithoutStockCountEventsInput = {
   createdStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUncheckedUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUncheckedUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUncheckedUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutApproverNestedInput
 }
 
 export type UserCreateWithoutMovementsInput = {
@@ -1118,6 +1396,12 @@ export type UserCreateWithoutMovementsInput = {
   approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
   stockCountEvents?: Prisma.StockCountEventCreateNestedManyWithoutActorInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalCreateNestedManyWithoutApproverInput
 }
 
 export type UserUncheckedCreateWithoutMovementsInput = {
@@ -1136,6 +1420,12 @@ export type UserUncheckedCreateWithoutMovementsInput = {
   approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
   stockCountEvents?: Prisma.StockCountEventUncheckedCreateNestedManyWithoutActorInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeUncheckedCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogUncheckedCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryUncheckedCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutApproverInput
 }
 
 export type UserCreateOrConnectWithoutMovementsInput = {
@@ -1170,6 +1460,12 @@ export type UserUpdateWithoutMovementsInput = {
   approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
   stockCountEvents?: Prisma.StockCountEventUpdateManyWithoutActorNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUpdateManyWithoutApproverNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMovementsInput = {
@@ -1188,6 +1484,684 @@ export type UserUncheckedUpdateWithoutMovementsInput = {
   approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
   stockCountEvents?: Prisma.StockCountEventUncheckedUpdateManyWithoutActorNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUncheckedUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUncheckedUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUncheckedUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutApproverNestedInput
+}
+
+export type UserCreateWithoutAutomationApprovalsRequestedInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  movements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  shipmentEvents?: Prisma.ShipmentEventCreateNestedManyWithoutCreatedByInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  createdStockCounts?: Prisma.StockCountCreateNestedManyWithoutCreatedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  stockCountEvents?: Prisma.StockCountEventCreateNestedManyWithoutActorInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalCreateNestedManyWithoutApproverInput
+}
+
+export type UserUncheckedCreateWithoutAutomationApprovalsRequestedInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  shipmentEvents?: Prisma.ShipmentEventUncheckedCreateNestedManyWithoutCreatedByInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  createdStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  stockCountEvents?: Prisma.StockCountEventUncheckedCreateNestedManyWithoutActorInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeUncheckedCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogUncheckedCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryUncheckedCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutApproverInput
+}
+
+export type UserCreateOrConnectWithoutAutomationApprovalsRequestedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAutomationApprovalsRequestedInput, Prisma.UserUncheckedCreateWithoutAutomationApprovalsRequestedInput>
+}
+
+export type UserCreateWithoutAutomationApprovalsGivenInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  movements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  shipmentEvents?: Prisma.ShipmentEventCreateNestedManyWithoutCreatedByInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  createdStockCounts?: Prisma.StockCountCreateNestedManyWithoutCreatedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  stockCountEvents?: Prisma.StockCountEventCreateNestedManyWithoutActorInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalCreateNestedManyWithoutRequesterInput
+}
+
+export type UserUncheckedCreateWithoutAutomationApprovalsGivenInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  shipmentEvents?: Prisma.ShipmentEventUncheckedCreateNestedManyWithoutCreatedByInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  createdStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  stockCountEvents?: Prisma.StockCountEventUncheckedCreateNestedManyWithoutActorInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeUncheckedCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogUncheckedCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryUncheckedCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutRequesterInput
+}
+
+export type UserCreateOrConnectWithoutAutomationApprovalsGivenInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAutomationApprovalsGivenInput, Prisma.UserUncheckedCreateWithoutAutomationApprovalsGivenInput>
+}
+
+export type UserUpsertWithoutAutomationApprovalsRequestedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAutomationApprovalsRequestedInput, Prisma.UserUncheckedUpdateWithoutAutomationApprovalsRequestedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAutomationApprovalsRequestedInput, Prisma.UserUncheckedCreateWithoutAutomationApprovalsRequestedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAutomationApprovalsRequestedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAutomationApprovalsRequestedInput, Prisma.UserUncheckedUpdateWithoutAutomationApprovalsRequestedInput>
+}
+
+export type UserUpdateWithoutAutomationApprovalsRequestedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  movements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  shipmentEvents?: Prisma.ShipmentEventUpdateManyWithoutCreatedByNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  createdStockCounts?: Prisma.StockCountUpdateManyWithoutCreatedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  stockCountEvents?: Prisma.StockCountEventUpdateManyWithoutActorNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAutomationApprovalsRequestedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  shipmentEvents?: Prisma.ShipmentEventUncheckedUpdateManyWithoutCreatedByNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  createdStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  stockCountEvents?: Prisma.StockCountEventUncheckedUpdateManyWithoutActorNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUncheckedUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUncheckedUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUncheckedUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUpsertWithoutAutomationApprovalsGivenInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAutomationApprovalsGivenInput, Prisma.UserUncheckedUpdateWithoutAutomationApprovalsGivenInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAutomationApprovalsGivenInput, Prisma.UserUncheckedCreateWithoutAutomationApprovalsGivenInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAutomationApprovalsGivenInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAutomationApprovalsGivenInput, Prisma.UserUncheckedUpdateWithoutAutomationApprovalsGivenInput>
+}
+
+export type UserUpdateWithoutAutomationApprovalsGivenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  movements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  shipmentEvents?: Prisma.ShipmentEventUpdateManyWithoutCreatedByNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  createdStockCounts?: Prisma.StockCountUpdateManyWithoutCreatedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  stockCountEvents?: Prisma.StockCountEventUpdateManyWithoutActorNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUpdateManyWithoutRequesterNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAutomationApprovalsGivenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  shipmentEvents?: Prisma.ShipmentEventUncheckedUpdateManyWithoutCreatedByNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  createdStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  stockCountEvents?: Prisma.StockCountEventUncheckedUpdateManyWithoutActorNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUncheckedUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUncheckedUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUncheckedUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutRequesterNestedInput
+}
+
+export type UserCreateWithoutImportHistoryInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  movements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  shipmentEvents?: Prisma.ShipmentEventCreateNestedManyWithoutCreatedByInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  createdStockCounts?: Prisma.StockCountCreateNestedManyWithoutCreatedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  stockCountEvents?: Prisma.StockCountEventCreateNestedManyWithoutActorInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogCreateNestedManyWithoutActorInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalCreateNestedManyWithoutApproverInput
+}
+
+export type UserUncheckedCreateWithoutImportHistoryInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  shipmentEvents?: Prisma.ShipmentEventUncheckedCreateNestedManyWithoutCreatedByInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  createdStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  stockCountEvents?: Prisma.StockCountEventUncheckedCreateNestedManyWithoutActorInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeUncheckedCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogUncheckedCreateNestedManyWithoutActorInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutApproverInput
+}
+
+export type UserCreateOrConnectWithoutImportHistoryInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutImportHistoryInput, Prisma.UserUncheckedCreateWithoutImportHistoryInput>
+}
+
+export type UserUpsertWithoutImportHistoryInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutImportHistoryInput, Prisma.UserUncheckedUpdateWithoutImportHistoryInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutImportHistoryInput, Prisma.UserUncheckedCreateWithoutImportHistoryInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutImportHistoryInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutImportHistoryInput, Prisma.UserUncheckedUpdateWithoutImportHistoryInput>
+}
+
+export type UserUpdateWithoutImportHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  movements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  shipmentEvents?: Prisma.ShipmentEventUpdateManyWithoutCreatedByNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  createdStockCounts?: Prisma.StockCountUpdateManyWithoutCreatedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  stockCountEvents?: Prisma.StockCountEventUpdateManyWithoutActorNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUpdateManyWithoutActorNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUncheckedUpdateWithoutImportHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  shipmentEvents?: Prisma.ShipmentEventUncheckedUpdateManyWithoutCreatedByNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  createdStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  stockCountEvents?: Prisma.StockCountEventUncheckedUpdateManyWithoutActorNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUncheckedUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUncheckedUpdateManyWithoutActorNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutApproverNestedInput
+}
+
+export type UserCreateWithoutImportJobsInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  movements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  shipmentEvents?: Prisma.ShipmentEventCreateNestedManyWithoutCreatedByInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  createdStockCounts?: Prisma.StockCountCreateNestedManyWithoutCreatedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  stockCountEvents?: Prisma.StockCountEventCreateNestedManyWithoutActorInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryCreateNestedManyWithoutUploadedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalCreateNestedManyWithoutApproverInput
+}
+
+export type UserUncheckedCreateWithoutImportJobsInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  shipmentEvents?: Prisma.ShipmentEventUncheckedCreateNestedManyWithoutCreatedByInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  createdStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  stockCountEvents?: Prisma.StockCountEventUncheckedCreateNestedManyWithoutActorInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeUncheckedCreateNestedManyWithoutCreatedByInput
+  qrScans?: Prisma.QrScanLogUncheckedCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryUncheckedCreateNestedManyWithoutUploadedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutApproverInput
+}
+
+export type UserCreateOrConnectWithoutImportJobsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutImportJobsInput, Prisma.UserUncheckedCreateWithoutImportJobsInput>
+}
+
+export type UserUpsertWithoutImportJobsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutImportJobsInput, Prisma.UserUncheckedUpdateWithoutImportJobsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutImportJobsInput, Prisma.UserUncheckedCreateWithoutImportJobsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutImportJobsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutImportJobsInput, Prisma.UserUncheckedUpdateWithoutImportJobsInput>
+}
+
+export type UserUpdateWithoutImportJobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  movements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  shipmentEvents?: Prisma.ShipmentEventUpdateManyWithoutCreatedByNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  createdStockCounts?: Prisma.StockCountUpdateManyWithoutCreatedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  stockCountEvents?: Prisma.StockCountEventUpdateManyWithoutActorNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUpdateManyWithoutUploadedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUncheckedUpdateWithoutImportJobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  shipmentEvents?: Prisma.ShipmentEventUncheckedUpdateManyWithoutCreatedByNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  createdStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  stockCountEvents?: Prisma.StockCountEventUncheckedUpdateManyWithoutActorNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUncheckedUpdateManyWithoutCreatedByNestedInput
+  qrScans?: Prisma.QrScanLogUncheckedUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUncheckedUpdateManyWithoutUploadedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutApproverNestedInput
+}
+
+export type UserCreateWithoutCreatedQrCodesInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  movements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  shipmentEvents?: Prisma.ShipmentEventCreateNestedManyWithoutCreatedByInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  createdStockCounts?: Prisma.StockCountCreateNestedManyWithoutCreatedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  stockCountEvents?: Prisma.StockCountEventCreateNestedManyWithoutActorInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  qrScans?: Prisma.QrScanLogCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalCreateNestedManyWithoutApproverInput
+}
+
+export type UserUncheckedCreateWithoutCreatedQrCodesInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  shipmentEvents?: Prisma.ShipmentEventUncheckedCreateNestedManyWithoutCreatedByInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  createdStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  stockCountEvents?: Prisma.StockCountEventUncheckedCreateNestedManyWithoutActorInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  qrScans?: Prisma.QrScanLogUncheckedCreateNestedManyWithoutActorInput
+  importHistory?: Prisma.ImportHistoryUncheckedCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutApproverInput
+}
+
+export type UserCreateOrConnectWithoutCreatedQrCodesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedQrCodesInput, Prisma.UserUncheckedCreateWithoutCreatedQrCodesInput>
+}
+
+export type UserUpsertWithoutCreatedQrCodesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedQrCodesInput, Prisma.UserUncheckedUpdateWithoutCreatedQrCodesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedQrCodesInput, Prisma.UserUncheckedCreateWithoutCreatedQrCodesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedQrCodesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedQrCodesInput, Prisma.UserUncheckedUpdateWithoutCreatedQrCodesInput>
+}
+
+export type UserUpdateWithoutCreatedQrCodesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  movements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  shipmentEvents?: Prisma.ShipmentEventUpdateManyWithoutCreatedByNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  createdStockCounts?: Prisma.StockCountUpdateManyWithoutCreatedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  stockCountEvents?: Prisma.StockCountEventUpdateManyWithoutActorNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  qrScans?: Prisma.QrScanLogUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedQrCodesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  shipmentEvents?: Prisma.ShipmentEventUncheckedUpdateManyWithoutCreatedByNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  createdStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  stockCountEvents?: Prisma.StockCountEventUncheckedUpdateManyWithoutActorNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  qrScans?: Prisma.QrScanLogUncheckedUpdateManyWithoutActorNestedInput
+  importHistory?: Prisma.ImportHistoryUncheckedUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutApproverNestedInput
+}
+
+export type UserCreateWithoutQrScansInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  movements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  shipmentEvents?: Prisma.ShipmentEventCreateNestedManyWithoutCreatedByInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  createdStockCounts?: Prisma.StockCountCreateNestedManyWithoutCreatedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  stockCountEvents?: Prisma.StockCountEventCreateNestedManyWithoutActorInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeCreateNestedManyWithoutCreatedByInput
+  importHistory?: Prisma.ImportHistoryCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalCreateNestedManyWithoutApproverInput
+}
+
+export type UserUncheckedCreateWithoutQrScansInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  shipmentEvents?: Prisma.ShipmentEventUncheckedCreateNestedManyWithoutCreatedByInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  createdStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  stockCountEvents?: Prisma.StockCountEventUncheckedCreateNestedManyWithoutActorInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  createdQrCodes?: Prisma.QrCodeUncheckedCreateNestedManyWithoutCreatedByInput
+  importHistory?: Prisma.ImportHistoryUncheckedCreateNestedManyWithoutUploadedByInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutRequesterInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedCreateNestedManyWithoutApproverInput
+}
+
+export type UserCreateOrConnectWithoutQrScansInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutQrScansInput, Prisma.UserUncheckedCreateWithoutQrScansInput>
+}
+
+export type UserUpsertWithoutQrScansInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutQrScansInput, Prisma.UserUncheckedUpdateWithoutQrScansInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutQrScansInput, Prisma.UserUncheckedCreateWithoutQrScansInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutQrScansInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutQrScansInput, Prisma.UserUncheckedUpdateWithoutQrScansInput>
+}
+
+export type UserUpdateWithoutQrScansInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  movements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  shipmentEvents?: Prisma.ShipmentEventUpdateManyWithoutCreatedByNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  createdStockCounts?: Prisma.StockCountUpdateManyWithoutCreatedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  stockCountEvents?: Prisma.StockCountEventUpdateManyWithoutActorNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUpdateManyWithoutCreatedByNestedInput
+  importHistory?: Prisma.ImportHistoryUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUncheckedUpdateWithoutQrScansInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  shipmentEvents?: Prisma.ShipmentEventUncheckedUpdateManyWithoutCreatedByNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  createdStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  stockCountEvents?: Prisma.StockCountEventUncheckedUpdateManyWithoutActorNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdQrCodes?: Prisma.QrCodeUncheckedUpdateManyWithoutCreatedByNestedInput
+  importHistory?: Prisma.ImportHistoryUncheckedUpdateManyWithoutUploadedByNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  automationApprovalsRequested?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutRequesterNestedInput
+  automationApprovalsGiven?: Prisma.AutomationApprovalUncheckedUpdateManyWithoutApproverNestedInput
 }
 
 
@@ -1203,6 +2177,12 @@ export type UserCountOutputType = {
   approvedStockCounts: number
   stockCountEvents: number
   sessions: number
+  createdQrCodes: number
+  qrScans: number
+  importHistory: number
+  importJobs: number
+  automationApprovalsRequested: number
+  automationApprovalsGiven: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1213,6 +2193,12 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   approvedStockCounts?: boolean | UserCountOutputTypeCountApprovedStockCountsArgs
   stockCountEvents?: boolean | UserCountOutputTypeCountStockCountEventsArgs
   sessions?: boolean | UserCountOutputTypeCountSessionsArgs
+  createdQrCodes?: boolean | UserCountOutputTypeCountCreatedQrCodesArgs
+  qrScans?: boolean | UserCountOutputTypeCountQrScansArgs
+  importHistory?: boolean | UserCountOutputTypeCountImportHistoryArgs
+  importJobs?: boolean | UserCountOutputTypeCountImportJobsArgs
+  automationApprovalsRequested?: boolean | UserCountOutputTypeCountAutomationApprovalsRequestedArgs
+  automationApprovalsGiven?: boolean | UserCountOutputTypeCountAutomationApprovalsGivenArgs
 }
 
 /**
@@ -1274,6 +2260,48 @@ export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.AuthSessionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedQrCodesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.QrCodeWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountQrScansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.QrScanLogWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountImportHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ImportHistoryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountImportJobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ImportJobWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAutomationApprovalsRequestedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AutomationApprovalWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAutomationApprovalsGivenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AutomationApprovalWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1292,6 +2320,12 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   approvedStockCounts?: boolean | Prisma.User$approvedStockCountsArgs<ExtArgs>
   stockCountEvents?: boolean | Prisma.User$stockCountEventsArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  createdQrCodes?: boolean | Prisma.User$createdQrCodesArgs<ExtArgs>
+  qrScans?: boolean | Prisma.User$qrScansArgs<ExtArgs>
+  importHistory?: boolean | Prisma.User$importHistoryArgs<ExtArgs>
+  importJobs?: boolean | Prisma.User$importJobsArgs<ExtArgs>
+  automationApprovalsRequested?: boolean | Prisma.User$automationApprovalsRequestedArgs<ExtArgs>
+  automationApprovalsGiven?: boolean | Prisma.User$automationApprovalsGivenArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1340,6 +2374,12 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   approvedStockCounts?: boolean | Prisma.User$approvedStockCountsArgs<ExtArgs>
   stockCountEvents?: boolean | Prisma.User$stockCountEventsArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  createdQrCodes?: boolean | Prisma.User$createdQrCodesArgs<ExtArgs>
+  qrScans?: boolean | Prisma.User$qrScansArgs<ExtArgs>
+  importHistory?: boolean | Prisma.User$importHistoryArgs<ExtArgs>
+  importJobs?: boolean | Prisma.User$importJobsArgs<ExtArgs>
+  automationApprovalsRequested?: boolean | Prisma.User$automationApprovalsRequestedArgs<ExtArgs>
+  automationApprovalsGiven?: boolean | Prisma.User$automationApprovalsGivenArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1355,6 +2395,12 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     approvedStockCounts: Prisma.$StockCountPayload<ExtArgs>[]
     stockCountEvents: Prisma.$StockCountEventPayload<ExtArgs>[]
     sessions: Prisma.$AuthSessionPayload<ExtArgs>[]
+    createdQrCodes: Prisma.$QrCodePayload<ExtArgs>[]
+    qrScans: Prisma.$QrScanLogPayload<ExtArgs>[]
+    importHistory: Prisma.$ImportHistoryPayload<ExtArgs>[]
+    importJobs: Prisma.$ImportJobPayload<ExtArgs>[]
+    automationApprovalsRequested: Prisma.$AutomationApprovalPayload<ExtArgs>[]
+    automationApprovalsGiven: Prisma.$AutomationApprovalPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1767,6 +2813,12 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   approvedStockCounts<T extends Prisma.User$approvedStockCountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedStockCountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockCountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stockCountEvents<T extends Prisma.User$stockCountEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$stockCountEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockCountEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdQrCodes<T extends Prisma.User$createdQrCodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdQrCodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QrCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  qrScans<T extends Prisma.User$qrScansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$qrScansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QrScanLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  importHistory<T extends Prisma.User$importHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$importHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImportHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  importJobs<T extends Prisma.User$importJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$importJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImportJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  automationApprovalsRequested<T extends Prisma.User$automationApprovalsRequestedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$automationApprovalsRequestedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  automationApprovalsGiven<T extends Prisma.User$automationApprovalsGivenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$automationApprovalsGivenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2363,6 +3415,150 @@ export type User$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.AuthSessionScalarFieldEnum | Prisma.AuthSessionScalarFieldEnum[]
+}
+
+/**
+ * User.createdQrCodes
+ */
+export type User$createdQrCodesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the QrCode
+   */
+  select?: Prisma.QrCodeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the QrCode
+   */
+  omit?: Prisma.QrCodeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QrCodeInclude<ExtArgs> | null
+  where?: Prisma.QrCodeWhereInput
+  orderBy?: Prisma.QrCodeOrderByWithRelationInput | Prisma.QrCodeOrderByWithRelationInput[]
+  cursor?: Prisma.QrCodeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.QrCodeScalarFieldEnum | Prisma.QrCodeScalarFieldEnum[]
+}
+
+/**
+ * User.qrScans
+ */
+export type User$qrScansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the QrScanLog
+   */
+  select?: Prisma.QrScanLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the QrScanLog
+   */
+  omit?: Prisma.QrScanLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QrScanLogInclude<ExtArgs> | null
+  where?: Prisma.QrScanLogWhereInput
+  orderBy?: Prisma.QrScanLogOrderByWithRelationInput | Prisma.QrScanLogOrderByWithRelationInput[]
+  cursor?: Prisma.QrScanLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.QrScanLogScalarFieldEnum | Prisma.QrScanLogScalarFieldEnum[]
+}
+
+/**
+ * User.importHistory
+ */
+export type User$importHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ImportHistory
+   */
+  select?: Prisma.ImportHistorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ImportHistory
+   */
+  omit?: Prisma.ImportHistoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImportHistoryInclude<ExtArgs> | null
+  where?: Prisma.ImportHistoryWhereInput
+  orderBy?: Prisma.ImportHistoryOrderByWithRelationInput | Prisma.ImportHistoryOrderByWithRelationInput[]
+  cursor?: Prisma.ImportHistoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ImportHistoryScalarFieldEnum | Prisma.ImportHistoryScalarFieldEnum[]
+}
+
+/**
+ * User.importJobs
+ */
+export type User$importJobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ImportJob
+   */
+  select?: Prisma.ImportJobSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ImportJob
+   */
+  omit?: Prisma.ImportJobOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImportJobInclude<ExtArgs> | null
+  where?: Prisma.ImportJobWhereInput
+  orderBy?: Prisma.ImportJobOrderByWithRelationInput | Prisma.ImportJobOrderByWithRelationInput[]
+  cursor?: Prisma.ImportJobWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ImportJobScalarFieldEnum | Prisma.ImportJobScalarFieldEnum[]
+}
+
+/**
+ * User.automationApprovalsRequested
+ */
+export type User$automationApprovalsRequestedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AutomationApproval
+   */
+  select?: Prisma.AutomationApprovalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AutomationApproval
+   */
+  omit?: Prisma.AutomationApprovalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AutomationApprovalInclude<ExtArgs> | null
+  where?: Prisma.AutomationApprovalWhereInput
+  orderBy?: Prisma.AutomationApprovalOrderByWithRelationInput | Prisma.AutomationApprovalOrderByWithRelationInput[]
+  cursor?: Prisma.AutomationApprovalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AutomationApprovalScalarFieldEnum | Prisma.AutomationApprovalScalarFieldEnum[]
+}
+
+/**
+ * User.automationApprovalsGiven
+ */
+export type User$automationApprovalsGivenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AutomationApproval
+   */
+  select?: Prisma.AutomationApprovalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AutomationApproval
+   */
+  omit?: Prisma.AutomationApprovalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AutomationApprovalInclude<ExtArgs> | null
+  where?: Prisma.AutomationApprovalWhereInput
+  orderBy?: Prisma.AutomationApprovalOrderByWithRelationInput | Prisma.AutomationApprovalOrderByWithRelationInput[]
+  cursor?: Prisma.AutomationApprovalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AutomationApprovalScalarFieldEnum | Prisma.AutomationApprovalScalarFieldEnum[]
 }
 
 /**

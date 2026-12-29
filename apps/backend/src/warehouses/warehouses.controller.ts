@@ -9,6 +9,7 @@ import {
   Post,
 } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client.js';
+import { Roles } from '../auth/roles.decorator.js';
 import { WarehousesService } from './warehouses.service.js';
 
 function validateWarehouseBody(body: unknown, partial = false): asserts body is Record<string, unknown> {
@@ -61,19 +62,19 @@ export class WarehousesController {
     return this.warehousesService.findOne(id);
   }
 
-  @Post()
+  @Post() @Roles('ADMIN','MANAGER','SUPERVISOR')
   create(@Body() body: unknown) {
     validateWarehouseBody(body);
     return this.warehousesService.create(body as Prisma.WarehouseCreateInput);
   }
 
-  @Patch(':id')
+  @Patch(':id') @Roles('ADMIN','MANAGER','SUPERVISOR')
   update(@Param('id') id: string, @Body() body: unknown) {
     validateWarehouseBody(body, true);
     return this.warehousesService.update(id, body as Prisma.WarehouseUpdateInput);
   }
 
-  @Delete(':id')
+  @Delete(':id') @Roles('ADMIN','MANAGER')
   remove(@Param('id') id: string) {
     return this.warehousesService.remove(id);
   }
