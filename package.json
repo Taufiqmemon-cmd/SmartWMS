@@ -27,7 +27,24 @@
   "overrides": {
     "effect": "3.22.5",
     "@nestjs/cli": {
-      "minimatch": "11.0.13"
+      "minimatch": "11.0.31"
+    },
+    "@expo/fingerprint": {
+      "minimatch": "11.0.31"
+    },
+    "@react-native/dev-middleware": {
+      "ws": "7.5.16"
+    },
+    "js-yaml": "4.3.3",
+    "metro@0.87.1": {
+      "ws": "7.5.16"
+    },
+    "mysql2": "3.27.0",
+    "react-devtools-core": {
+      "ws": "7.5.16"
+    },
+    "react-native": {
+      "ws": "7.5.16"
     }
   }
 }
